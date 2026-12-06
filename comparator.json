@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow50236.DGHomotopic.cohomologyMap_eq",
+    "Mathoverflow50236.derivedIso_iff_verdierIso",
+    "Mathoverflow50236.derivedIso_cohomology_linearEquiv",
+    "Mathoverflow50236.regularLocal_disproof_every_ring",
+    "Mathoverflow50236.not_bounded_derived_model",
+    "Mathoverflow50236.not_bounded_free_derived_model",
+    "Mathoverflow50236.bounded_derivedModel_of_nonpos",
+    "Mathoverflow50236.bounded_derivedModel_of_le_one_boundedAbove",
+    "Mathoverflow50236.bounded_derivedModel_of_le_one",
+    "Mathoverflow50236.kaplansky_free_of_projective_of_isLocalRing",
+    "Mathoverflow50236.auslander_buchsbaum_serre_globalDimLE",
+    "Mathoverflow50236.bounded_free_derivedModel_of_nonneg_connected",
+    "Mathoverflow50236.regularLocal_bounded_free_of_nonneg_connected",
+    "Mathoverflow50236.bounded_free_derivedModel_of_nonpos_globalDim",
+    "Mathoverflow50236.regularLocal_bounded_free_of_nonpos",
+    "Mathoverflow50236.nonconnected_nonneg_no_boundedBelow_derivedModel",
+    "Mathoverflow50236.nonregular_local_base_no_bounded_free_model",
+    "Mathoverflow50236.support_interval_bounded_derivedModel_iff",
+    "Mathoverflow50236.field_support_interval_bounded_derivedModel_iff",
+    "Mathoverflow50236.unconnected_support_interval_bounded_derivedModel_iff",
+    "Mathoverflow50236.exists_regularLocalRing_of_krullDim"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

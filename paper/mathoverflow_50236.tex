@@ -1,0 +1,949 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\leandecl}[2]{\texttt{#1} (\texttt{Mathoverflow\allowbreak 50236.\allowbreak lean\allowbreak\#L#2})}
+
+\title[Bounded Derived Models for DG-Modules with Bounded Cohomology]{Bounded Derived Models for Differential Graded Modules\\with Bounded Cohomology}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 16E45; Secondary 13D02, 13D09, 13H05, 18G35.}
+\keywords{Differential graded algebra, differential graded module, derived category, Verdier localization, Massey operation, canonical truncation, Kaplansky theorem, Auslander--Buchsbaum--Serre theorem, regular local ring, global dimension.}
+
+\begin{document}
+
+\begin{abstract}
+Let $S$ be a commutative regular local Noetherian ring and let $A$ be a bounded, degreewise $S$-free, graded-commutative cohomological differential graded $S$-algebra. This paper disproves in general, and classifies by degree-support interval, the assertion that every bounded-above left differential graded $A$-module $M$ with bounded cohomology is isomorphic in the derived category $\mathrm{D}(A)$ to a bounded differential graded $A$-module. Over every nontrivial commutative ring $S$ and for all integers $p \ge 1$ and $q \ge 2$, the trivial-extension differential graded $S$-algebra $A_{p,q} = S \cdot 1 \oplus S \cdot x \oplus S \cdot y$ of total $S$-rank $3$, with $\deg(x) = -p$, $\deg(y) = q$, zero differential, and $x^2 = x y = y x = y^2 = 0$, admits an explicit bounded-above degreewise finite-free left differential graded module $M_{p,q}$ (of degreewise $S$-rank at most $3$ for $q = 2$ and at most $2$ for $q \ge 3$) whose cohomology is $S$ in degrees $-1$ and $0$ and $0$ elsewhere, yet which is isomorphic in $\mathrm{D}(A_{p,q})$ to no bounded-below module. The obstruction is an infinite family of single-valued, strictly quasi-isomorphism-invariant higher bidegree Massey operations $\Phi_{p,q,r} : H^{-1}(X) \to H^0(X)$ ($r \ge 1$) that vanish on every module vanishing below $-r(q-1)(p+1)$ while simultaneously mapping the generator of $H^{-1}(M_{p,q})$ to the generator of $H^0(M_{p,q})$. Conversely, whenever $A^i = 0$ for all $i \ge 2$ (without commutativity or connectivity assumptions and with arbitrary differential), a canonical degree-one truncation furnishes a bounded derived model in $[a - 1, D]$ for bounded-above modules and in $[a - 1, b + 2]$ for arbitrary two-sided-unbounded modules with cohomology in $[a, b]$. Combining a full proof of Kaplansky's freeness theorem for projective modules of arbitrary rank and the Auslander--Buchsbaum--Serre global dimension theorem $\mathrm{gldim}(S) \le g = \dim_k(\mathfrak{m}/\mathfrak{m}^2)$, every connected nonnegatively graded and every nonpositively graded differential graded $S$-algebra also admits bounded degreewise $S$-free derived models in $[a - g, D]$. Consequently, for connected degreewise $S$-free graded-commutative differential graded $S$-algebras supported in $[-p, q]$ over any commutative regular local Noetherian ring $S$, bounded derived models always exist if and only if $p = 0$ or $q \le 1$, whereas without connectivity the exact threshold is $q \le 1$, and without regularity of $S$ bounded $S$-free models already fail for $A = S$ in degree $0$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Statement of Results}
+
+\subsection{The problem and derived-categorical context}
+
+For an ordinary associative ring $A$ viewed as a cohomological differential graded algebra concentrated in degree $0$, every cochain complex $M$ of left $A$-modules whose cohomology $H^n(M)$ vanishes outside a finite interval $[a, b] \subseteq \mathbb{Z}$ is connected by a two-step chain of canonical-truncation quasi-isomorphisms $M \hookleftarrow \tau_{\le b} M \twoheadrightarrow \tau_{\ge a}(\tau_{\le b} M)$ to a cochain complex concentrated in $[a, b]$; see Weibel \cite{Wei94} and Yekutieli \cite{Yek20}. When $A$ itself is commutative regular local Noetherian of Krull dimension $g$ and $M$ is bounded above (say $M^n = 0$ for $n > D$) and degreewise $A$-free, the Auslander--Buchsbaum--Serre global dimension theorem (Auslander \cite{Aus55}, Auslander and Buchsbaum \cite{AB57}) together with Kaplansky's theorem on projective modules over local rings \cite{Kap58} ensures that the truncated complex taken at the lower cutoff $a - g$ is moreover bounded and degreewise $A$-free.
+
+Passing from an ordinary ring to a cohomological differential graded algebra $A = \bigoplus_{n \in \mathbb{Z}} A^n$ with differential $d_A : A^n \to A^{n+1}$ breaks the naive canonical truncations $\tau_{\le b}$ and $\tau_{\ge a}$ whenever $A$ carries nonzero homogeneous elements in both negative and positive degrees: negative-degree elements of $A$ push cocycles downward across the lower cutoff, whereas positive-degree elements push cochains upward across the upper cutoff and fail to preserve submodules supported in $(-\infty, a - 1]$. Standard smart-truncation constructions in the derived category $\mathrm{D}(A)$ (Keller \cite{Kel94}, Schn\"urer \cite{Sch18}, The Stacks Project Authors \cite{Sta26}, Krause \cite{Kra22}, and Minamoto \cite{Min21}) operate cleanly on one side of degree $0$ at a time, leaving open the extent to which a cohomologically bounded module over a two-sided bounded differential graded algebra can still be replaced in $\mathrm{D}(A)$ by a strictly bounded differential graded $A$-module (either as a bare differential graded $A$-module or with degreewise free underlying $S$-modules).
+
+On MathOverflow \cite{Han10}, Hanno posed this problem for bounded graded-commutative differential graded algebras over a commutative regular local Noetherian base ring $S$, with the commutativity of $A$ and the cohomological convention $d_A : A^n \to A^{n+1}$ made explicit in comments by Tom Goodwillie and Hanno \cite{Han10}: given a commutative regular local Noetherian ring $S$ and a bounded, degreewise $S$-free, graded-commutative cohomological differential graded $S$-algebra $A$, is every bounded-above differential graded $A$-module $M$ with bounded cohomology quasi-isomorphic in $\mathrm{D}(A)$ to a bounded differential graded $A$-module $N$, and, when $M$ is degreewise $S$-free, can $N$ be chosen bounded and degreewise $S$-free; more broadly, for which differential graded $S$-algebras do bounded derived models always exist.
+
+Both existential forms of the question have a \emph{negative} answer over every commutative regular local Noetherian ring $S$ (including every field $K$), and the obstruction exhibits a sharp threshold in the positive degree bound $q$ that separates $q \le 1$ from $q \ge 2$. Specifically, suppose $A$ is supported in $[-p, q]$ with integers $p, q \ge 0$:
+
+\begin{enumerate}
+\item Whenever $p \ge 1$ and $q \ge 2$, the three-dimensional trivial-extension differential graded $S$-algebra $A_{p,q} = S \cdot 1 \oplus S \cdot x \oplus S \cdot y$ ($\deg(x) = -p$, $\deg(y) = q$, $d_A = 0$, $x^2 = x y = y x = y^2 = 0$) is bounded, connected ($A_{p,q}^0 = S \cdot 1$), degreewise finitely generated $S$-free, strictly graded-commutative, and strictly commutative, yet supports a bounded-above degreewise finite-free module $M_{p,q}$ of degreewise $S$-rank at most $3$ (and at most $2$ when $q \ge 3$) whose cohomology consists of a single copy of $S$ in degree $-1$ and a single copy of $S$ in degree $0$, and which admits \emph{no bounded-below} (hence no bounded) model anywhere in its derived isomorphism class in $\mathrm{D}(A_{p,q})$. Intuitively, for every scale $r \ge 1$, multiplying the degree-$-1$ class repeatedly by $x$ and lifting along $d$ marches $r(q - 1)$ steps down to degree $-r(q - 1)(p + 1) - 1$ because $p \ge 1$, while multiplying repeatedly by $y$ and lifting along $d$ climbs $r(p + 1)$ steps back up to degree $0$ in increments of $q - 1 \ge 1$ because $q \ge 2$. This realizes a system of single-valued higher matric-type Massey operations in the tradition of May \cite{May69} whose defining systems probe arbitrarily negative degrees as $r \to \infty$ without leaving any cohomology outside $\{-1, 0\}$.
+\item By contrast, when $q = 1$ (even with arbitrarily large or unbounded negative support and without commutativity, connectivity, or $d_A = 0$), the relation $A^1 \cdot A^1 \subseteq A^2 = 0$ and the identity $q - 1 = 0$ halt any upward Massey climb after a single step. Enlarging the naive cutoff submodule $M^{\le b}$ in degrees $b + 1$ and $b + 2$ by $A^1 \cdot M^b$ and $d(A^1 \cdot M^b)$ yields an exact differential graded submodule $U_b(M) \subseteq M$ requiring only $H^{b+1}(M) = 0$. Taking the quotient $M / U_{a-2}(M)$ cuts off every bounded-above module in $[a - 1, D]$ via a single surjective quasi-isomorphism, and passing to the two-step span $M \hookleftarrow U_b(M) \twoheadrightarrow U_b(M) / U_{a-2}(U_b(M))$ produces a bounded derived model in $[a - 1, b + 2]$ for every (even two-sided-unbounded) differential graded $A$-module $M$ with cohomology in $[a, b]$.
+\item When $p = 0$ and $A$ is connected ($A^0 = S \cdot 1$), no negative-degree element is present to push cochains below a lower cutoff $m = a - g$, and an $S$-module direct-sum complement $C^m$ of $B^m(M)$ inside $M^m$ assembles with $M^{>m}$ into a bounded differential graded submodule $N \hookrightarrow M$ in $[a - g, D]$. Over any commutative regular local Noetherian ring $S$ of maximal-ideal generator rank $g$, the Auslander--Buchsbaum--Serre theorem guarantees $\mathrm{gldim}(S) \le g$, forcing $C^m$ to be $S$-projective, and Kaplansky's theorem upgrades $C^m$ to a free $S$-module (for arbitrary, not necessarily finitely generated, $M$); the same dimension-shifting argument upgrades the quotient truncation $M \twoheadrightarrow N$ for $q = 0$ (with arbitrary non-connected $A^0$) to a bounded degreewise $S$-free model in $[a - g, D]$.
+\item Both auxiliary hypotheses in the positive theorems are sharp. Dropping connectivity $A^0 = S \cdot 1$ for $p = 0$ and any $q \ge 2$ restores the degree-$-1$ downward step $u : L^n \to L^n$, $d^{-1} : L^n \to L^{n-1}$ over the total-rank-$3$ algebra $B_q = S[u]/(u^2) \oplus S \cdot y$ concentrated in $\{0, q\}$, yielding a bounded-above rank-$2$ module $L_q$ with cohomology in $\{-1, 0\}$ and no bounded-below derived model (handled by the $p = 0$ case of the exact same unified Massey formalism). Dropping regularity of the local Noetherian ring $S$, even for $A = S$ in $[0, 0]$, allows infinite minimal free resolutions as studied by Avramov \cite{Avr98}: over the dual numbers $R = K[X]/(X^2)$, the $1$-periodic bounded-above rank-$1$ resolution $P$ of $K$ has cohomology strictly in degree $0$ and admits the bounded derived model $H^0(P)$ in $[0, 0]$, yet admits no bounded degreewise $R$-projective or $R$-free model in $\mathrm{D}(R)$.
+\end{enumerate}
+
+\subsection{Summary of main theorems}
+
+Throughout the paper, $S$ denotes a commutative ring with identity $1_S$. Unless explicitly restricted, all results hold in full generality without characteristic restrictions, countability assumptions, or finite-generation restrictions on modules. Recall that a commutative Noetherian local ring $(S, \mathfrak{m}, k)$ with residue field $k = S / \mathfrak{m}$ is \emph{regular local} if the minimal number of generators $\mu_S(\mathfrak{m}) = \dim_k(\mathfrak{m} / \mathfrak{m}^2)$ equals the Krull dimension $\dim(S)$ (in particular $S$ is nontrivial, since $\dim(S) \ge 0$). For a cohomological differential graded $S$-algebra $A$ (\texttt{DG\allowbreak Algebra}), write $\mathrm{D}(A)$ for its derived category, in which two left differential graded $A$-modules $M$ and $N$ are \emph{derived-isomorphic} ($M \simeq_{\mathrm{D}(A)} N$) if they are connected by a finite zigzag of quasi-isomorphisms (\texttt{Derived\allowbreak Iso}; all declaration identifiers and line anchors refer to the \texttt{Mathoverflow\allowbreak 50236} namespace in \texttt{Mathoverflow\allowbreak 50236.\allowbreak lean}).
+
+\begin{itemize}
+\item \textbf{Verdier localization equivalence (Theorem 2.1 and Corollary 2.2).} For every commutative ring $S$, every differential graded $S$-algebra $A$, and all left differential graded $A$-modules $M, N$, one has $M \simeq_{\mathrm{D}(A)} N$ if and only if $M$ and $N$ are isomorphic in the Verdier roof localization $\mathrm{K}(A)[\mathrm{Qis}^{-1}]$ of the homotopy category $\mathrm{K}(A)$ at the class of quasi-isomorphisms. In particular, $M \simeq_{\mathrm{D}(A)} N$ induces an $S$-linear isomorphism $H^n(M) \cong_S H^n(N)$ for every $n \in \mathbb{Z}$.
+\item \textbf{Main disproof of Hanno's question over every regular local ring (Theorem 3.5 and Corollaries 3.6--3.8).} For every nontrivial commutative ring $S$ and all integers $p \ge 1$ and $q \ge 2$, the differential graded $S$-algebra $A_{p,q}$ (supported in $[-p, q]$, total $S$-rank $3$, connected, strictly graded-commutative, strictly commutative, $d_A = 0$) and the shared-ladder left differential graded $A_{p,q}$-module $M_{p,q}$ (supported in $(-\infty, 0]$, degreewise finite-free of rank at most $3$ for $q = 2$ and at most $2$ for $q \ge 3$, with $H^0(M_{p,q}) \cong_S S$, $H^{-1}(M_{p,q}) \cong_S S$, and $H^n(M_{p,q}) = 0$ for $n \notin \{-1, 0\}$) admit no bounded-below left differential graded $A_{p,q}$-module $N$ with $M_{p,q} \simeq_{\mathrm{D}(A_{p,q})} N$. Taking $(p, q) = (2, 2)$ over any commutative regular local Noetherian ring $S$ (for instance $S = \mathbb{Q}$) refutes both the bare bounded-model statement and the bounded degreewise $S$-free statement of \cite{Han10}.
+\item \textbf{Canonical truncations for $q = 0$ and $q \le 1$ (Theorems 4.1--4.3).} For every commutative ring $S$ and every (possibly noncommutative, non-connected, unbounded-below) differential graded $S$-algebra $A$ with arbitrary differential: (a) if $A^i = 0$ for all $i > 0$ and $H^n(M) = 0$ outside $[a, b]$, then $M \simeq_{\mathrm{D}(A)} N$ for a module $N$ supported in $[a, b]$; (b) if $A^i = 0$ for all $i \ge 2$, $M^n = 0$ for $n > D$, and $H^n(M) = 0$ for $n < a$, then there is a surjective quasi-isomorphism $\pi : M \twoheadrightarrow N$ with $N$ supported in $[a - 1, D]$; (c) if $A^i = 0$ for all $i \ge 2$ and $H^n(M) = 0$ outside $[a, b]$ (with $M$ possibly two-sided-unbounded), then $M \simeq_{\mathrm{D}(A)} N$ for a module $N$ supported in $[a - 1, b + 2]$.
+\item \textbf{Kaplansky, Auslander--Buchsbaum--Serre, and bounded free models (Theorems 5.1--5.3, Theorem 5.5, and Corollaries 5.4 and 5.6).} Every projective module of arbitrary rank over a commutative local ring is free (Theorem 5.1), and every commutative regular local Noetherian ring $(S, \mathfrak{m}, k)$ is an integral domain satisfying $\mathrm{gldim}(S) \le g = \dim_k(\mathfrak{m} / \mathfrak{m}^2)$ (Theorem 5.2). Whenever $\mathrm{gldim}(S) \le g$ and $M$ is degreewise $S$-projective with $M^n = 0$ for $n > D$ and $H^n(M) = 0$ for $n < a$, a bounded degreewise $S$-projective (and degreewise $S$-free when $S$ is local, finite-free when $M$ is degreewise finite and $S$ is Noetherian in the nonnegative case) derived model $N$ supported in $[a - g, D]$ exists both when $A^{<0} = 0$ with $A^0 = S \cdot 1$ (via an injective quasi-isomorphism $N \hookrightarrow M$) and when $A^{>0} = 0$ with arbitrary $A^0$ (via a surjective quasi-isomorphism $M \twoheadrightarrow N$).
+\item \textbf{Sharpness of connectivity and regularity (Theorems 6.1 and 6.2).} For every nontrivial commutative ring $S$ and every $q \ge 2$, there exist a total-rank-$3$ strictly commutative non-connected differential graded $S$-algebra $B_q$ supported in $[0, q]$ and a bounded-above degreewise finite-free module $L_q$ of degreewise $S$-rank at most $2$ with $H^0(L_q) \cong_S H^{-1}(L_q) \cong_S S$ and $H^n(L_q) = 0$ for $n \notin \{-1, 0\}$ admitting no bounded-below derived model in $\mathrm{D}(B_q)$. For every field $K$, over the non-regular Artinian local Noetherian ring $R = K[X]/(X^2)$ with $A = R$ in $[0, 0]$, there exists a bounded-above rank-$1$ free module $P$ with cohomology strictly in degree $0$ that admits a bounded model in $[0, 0]$ yet no bounded degreewise $R$-projective or $R$-free model in $\mathrm{D}(A)$.
+\item \textbf{Exact support-interval classifications and Krull-dimension realization (Theorems 7.1 and 7.3, Corollary 7.2, and Proposition 7.4).} Over any commutative regular local Noetherian ring $S$ and for any integers $p, q \ge 0$, every connected degreewise $S$-free graded-commutative differential graded $S$-algebra $A$ supported in $[-p, q]$ admits bounded derived models for all bounded-above degreewise $S$-free modules with bounded cohomology if and only if $p = 0$ or $q \le 1$ (and over any field $K$ the same criterion characterizes bounded degreewise $K$-free derived models as well). Dropping connectivity, the exact criterion on $[-p, q]$ over every nontrivial commutative ring $S$ is $q \le 1$ (both for bounded-above degreewise $S$-free pairs and for arbitrary unbounded pairs). Finally, for every field $K$ and every integer $d \ge 0$, iterated localization builds a commutative regular local Noetherian ring of exact Krull dimension $d$, maximal-ideal generator rank $d$, and global dimension at most $d$. Table~\ref{tab:phase} summarizes the complete phase diagram across all degree-support and base-ring regimes.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Phase diagram for bounded and bounded degreewise $S$-free derived models of left differential graded $A$-modules $M$ with $H^n(M) = 0$ outside $[a, b]$ (and $M^n = 0$ for $n > D$ when bounded above).}
+\label{tab:phase}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllccl@{}}
+\toprule
+Support of $A$ & Deg.\ $0$ & Base ring $S$ & Module class & Bounded & $S$-free & Cutoff \\
+\midrule
+$[-p, q]$, $p \ge 1$, $q \ge 2$ & $S \cdot 1$ & Nontriv.\ comm. & $M^{\le 0}$, $\mathrm{rk} \le 3$ & No (Thm.\ 3.5) & No (Cor.\ 3.8) & None \\
+$(-\infty, 0]$ & Any $A^0$ & Any comm. & Unbounded & Yes (Thm.\ 4.1) & No (Thm.\ 6.2) & $[a, b]$ \\
+$(-\infty, 1]$ & Any $A^0$ & Any comm. & $M^{\le D}$ & Yes (Thm.\ 4.2) & Yes (field) & $[a - 1, D]$ \\
+$(-\infty, 1]$ & Any $A^0$ & Any comm. & Unbounded & Yes (Thm.\ 4.3) & Yes (field) & $[a - 1, b + 2]$ \\
+$[0, \infty)$ & $S \cdot 1$ & Reg.\ loc., $\dim g$ & $M^{\le D}$, $S$-free & Yes (Cor.\ 5.4) & Yes (Cor.\ 5.4) & $[a - g, D]$ \\
+$(-\infty, 0]$ & Any $A^0$ & Reg.\ loc., $\dim g$ & $M^{\le D}$, $S$-free & Yes (Cor.\ 5.6) & Yes (Cor.\ 5.6) & $[a - g, D]$ \\
+$[0, q]$, $q \ge 2$ & $S^2$ & Nontriv.\ comm. & $M^{\le 0}$, $\mathrm{rk} \le 2$ & No (Thm.\ 6.1) & No (Thm.\ 6.1) & None \\
+$[0, 0]$ & $R$ & $K[X]/(X^2)$ & $M^{\le 0}$, $\mathrm{rk} \le 1$ & Yes (Thm.\ 6.2) & No (Thm.\ 6.2) & $[0, 0]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Differential Graded Foundations and Verdier Localization}
+
+\subsection{Cohomological differential graded algebras, modules, and homotopies}
+
+Let $S$ be a commutative ring. For each integer $i \in \mathbb{Z}$, set $\varepsilon(i) = (-1)^{|i|} \in \{\pm 1\}$ (\leandecl{koszulSign}{80}), so that $\varepsilon(i + j) = \varepsilon(i) \varepsilon(j)$, $\varepsilon(-i) = \varepsilon(i)$, $\varepsilon(i)^2 = 1$, $\varepsilon(0) = 1$, and $\varepsilon(\pm 1) = -1$.
+
+A \emph{cohomological differential graded $S$-algebra} (\texttt{DG\allowbreak Algebra}) consists of a $\mathbb{Z}$-graded family $(A^n)_{n \in \mathbb{Z}}$ of $S$-modules, $S$-linear differentials $d_A^n : A^n \to A^{n+1}$ satisfying $d_A^{n+1} \circ d_A^n = 0$, a multiplicative unit $1_A \in A^0$ with $d_A^0(1_A) = 0$, and $S$-bilinear multiplication maps $A^i \times A^j \to A^{i+j}$, $(a, b) \mapsto a b$, that are associative with two-sided identity $1_A$ and satisfy the graded Leibniz rule
+
+\begin{equation}\label{eq:1}
+d_A^{i+j}(a b) = d_A^i(a) b + (-1)^{|i|} a d_A^j(b) \qquad (a \in A^i,\; b \in A^j).
+\end{equation}
+
+(In dependent type theory, homogeneous degree identities such as $0 + n = n$, $(i + j) + k = i + (j + k)$, and $(i + 1) + j = (i + j) + 1$ are mediated by canonical transport along equalities in $\mathbb{Z}$, which commutes with every graded $S$-linear operation and is suppressed in standard mathematical notation.) The algebra $A$ is \emph{(strictly) graded-commutative} (\leandecl{DG\allowbreak Algebra.\allowbreak IsGraded\allowbreak Commutative}{128}) if $b a = (-1)^{|i||j|} a b$ for all $a \in A^i$, $b \in A^j$ and additionally $a^2 = 0$ for every $a \in A^i$ with $i$ odd (this quadratic clause is automatic when $2$ is invertible in $S$ and guarantees strict graded-commutativity in characteristic $2$ as well); $A$ is \emph{strictly commutative} (\leandecl{DG\allowbreak Algebra.\allowbreak IsStrictly\allowbreak Commutative}{134}) if $b a = a b$ for all $a \in A^i$, $b \in A^j$. Say that $A$ is \emph{supported in $[u, v]$} (\leandecl{DG\allowbreak Algebra.\allowbreak Supported\allowbreak In}{139}) if $A^n = 0$ whenever $n < u$ or $n > v$, \emph{bounded} (\leandecl{DG\allowbreak Algebra.\allowbreak Is\allowbreak Bounded}{143}) if it is supported in some finite interval $[u, v]$, \emph{degreewise $S$-free} (\leandecl{DG\allowbreak Algebra.\allowbreak IsDegreewise\allowbreak Free}{147}) if every $A^n$ is a free $S$-module, \emph{degreewise finite-free} (\leandecl{DG\allowbreak Algebra.\allowbreak IsDegreewise\allowbreak FiniteFree}{151}) if every $A^n$ is free and finitely generated over $S$, and \emph{connected} (or has \emph{scalar degree zero}; \leandecl{DG\allowbreak Algebra.\allowbreak HasScalar\allowbreak DegreeZero}{155}) if the unit map $S \to A^0$, $s \mapsto s \cdot 1_A$, is surjective (meaning every $a \in A^0$ equals $s \cdot 1_A$ for some $s \in S$; when $A$ is nonzero and $A^0$ is free over $S$ this reduces to $A^0 = S \cdot 1_A \cong_S S$, while avoiding extraneous torsion hypotheses in Theorems 4.1--4.3 and 5.3).
+
+A \emph{left cohomological differential graded $A$-module} (\leandecl{DG\allowbreak Module}{161}) consists of a $\mathbb{Z}$-graded family $(M^n)_{n \in \mathbb{Z}}$ of $S$-modules, $S$-linear differentials $d_M^n : M^n \to M^{n+1}$ with $d_M^{n+1} \circ d_M^n = 0$, and $S$-bilinear action maps $A^i \times M^j \to M^{i+j}$, $(a, m) \mapsto a \cdot m$, satisfying $1_A \cdot m = m$, $(a b) \cdot m = a \cdot (b \cdot m)$, and
+
+\begin{equation}\label{eq:2}
+d_M^{i+j}(a \cdot m) = d_A^i(a) \cdot m + (-1)^{|i|} a \cdot d_M^j(m) \qquad (a \in A^i,\; m \in M^j).
+\end{equation}
+
+For each $n \in \mathbb{Z}$, define the cocycle module (\leandecl{DG\allowbreak Module.\allowbreak cocycles}{196}), the coboundary module (\leandecl{DG\allowbreak Module.\allowbreak coboundaries}{206}), and the cohomology module (\leandecl{DG\allowbreak Module.\allowbreak cohomology}{211}) over $S$ by
+
+\begin{equation}\label{eq:3}
+Z^n(M) = \ker(d_M^n), \qquad B^n(M) = \mathrm{im}(d_M^{n-1}), \qquad H^n(M) = Z^n(M) / B^n(M),
+\end{equation}
+
+where $d_M^n : M^n \to M^{n+1}$ and $d_M^{n-1} : M^{n-1} \to M^n$ satisfy $B^n(M) \subseteq Z^n(M)$ by $d_M^n \circ d_M^{n-1} = 0$; write $[z] \in H^n(M)$ (\leandecl{DG\allowbreak Module.\allowbreak cohMk}{226}) for the class of $z \in Z^n(M)$. A module $M$ is \emph{supported in $[u, v]$} (\leandecl{DG\allowbreak Module.\allowbreak Supported\allowbreak In}{231}) when $M^n = 0$ for all $n < u$ and all $n > v$, \emph{bounded above} (\leandecl{DG\allowbreak Module.\allowbreak Is\allowbreak Bounded\allowbreak Above}{236}) if $M^n = 0$ for all $n > D$ for some $D \in \mathbb{Z}$, \emph{bounded below} (\leandecl{DG\allowbreak Module.\allowbreak Is\allowbreak Bounded\allowbreak Below}{240}) if $M^n = 0$ for all $n < u$ for some $u \in \mathbb{Z}$, \emph{bounded} (\leandecl{DG\allowbreak Module.\allowbreak Is\allowbreak Bounded}{244}) if supported in some $[u, v]$, and has \emph{bounded cohomology} (\leandecl{DG\allowbreak Module.\allowbreak HasBounded\allowbreak Cohomology}{248}) if $H^n(M) = 0$ outside some finite interval $[a, b]$. Likewise $M$ is \emph{degreewise $S$-free} (\leandecl{DG\allowbreak Module.\allowbreak IsDegreewise\allowbreak Free}{253}), \emph{degreewise finite-free} (\leandecl{DG\allowbreak Module.\allowbreak IsDegreewise\allowbreak FiniteFree}{258}), or \emph{degreewise $S$-projective} (\leandecl{DG\allowbreak Module.\allowbreak IsDegreewise\allowbreak Projective}{263}) whenever each component $M^n$ has that property over $S$, and has \emph{degreewise $S$-rank at most $r$} (\leandecl{DG\allowbreak Module.\allowbreak HasDegreewise\allowbreak RankLE}{268}) if for every $n \in \mathbb{Z}$ there exists $0 \le k \le r$ with $M^n \cong_S S^k$.
+
+A \emph{(strict degree-$0$) morphism} $\varphi : M \to N$ (\leandecl{DGHom}{274}) is a family of $S$-linear maps $\varphi^n : M^n \to N^n$ satisfying $\varphi^{n+1}(d_M^n m) = d_N^n(\varphi^n m)$ and $\varphi^{i+j}(a \cdot m) = a \cdot \varphi^j(m)$. Morphisms compose degreewise with identity $\mathrm{id}_M$, carry $Z^n(M)$ to $Z^n(N)$ and $B^n(M)$ to $B^n(N)$, and induce functorial $S$-linear maps $H^n(\varphi) : H^n(M) \to H^n(N)$ (\leandecl{DG\allowbreak Hom.\allowbreak co\allowbreak homology\allowbreak Map}{320}). A morphism $\varphi$ is a \emph{quasi-isomorphism} (\leandecl{DG\allowbreak Hom.\allowbreak IsQuasi\allowbreak Iso}{329}) if $H^n(\varphi)$ is bijective for every $n \in \mathbb{Z}$. Write $M \simeq_{\mathrm{D}(A)} N$ (\texttt{DerivedIso}) for the equivalence relation generated by the binary relation recording the existence of a quasi-isomorphism $\varphi : X \to Y$.
+
+\subsection{Mapping cones, mapping cylinders, and the Verdier roof theorem}
+
+Morphisms $\varphi, \psi : M \to N$ are \emph{homotopic} ($\varphi \sim \psi$; \leandecl{DG\allowbreak Homotopy}{341}; \leandecl{DG\allowbreak Homotopic}{355}) if there exist $S$-linear maps $h^n : M^n \to N^{n-1}$ satisfying the Koszul-signed $A$-linearity $h^{i+j}(a \cdot m) = (-1)^{|i|} a \cdot h^j(m)$ for $a \in A^i$, $m \in M^j$ and the cochain homotopy identity $\varphi^n(m) - \psi^n(m) = d_N^{n-1}(h^n(m)) + h^{n+1}(d_M^n(m))$ for all $m \in M^n$. One checks immediately that $\sim$ is an equivalence relation compatible with left and right composition: if $h$ witnesses $\varphi_1 \sim \varphi_2 : L \to M$ and $k$ witnesses $\psi_1 \sim \psi_2 : M \to N$, then $\psi_1 \circ h + k \circ \varphi_2$ respects the Koszul sign and witnesses $\psi_1 \circ \varphi_1 \sim \psi_2 \circ \varphi_2$. The resulting quotient category is the homotopy category $\mathrm{K}(A)$ (Keller \cite{Kel94}, Krause \cite{Kra22}, Yekutieli \cite{Yek20}).
+
+A \emph{(right) Verdier roof} $r : M \nrightarrow N$ (\leandecl{VerdierRoof}{361}) consists of an apex differential graded $A$-module $Z$, a forward morphism $\varphi : M \to Z$, and a backward quasi-isomorphism $\sigma : N \to Z$, written $M \xrightarrow{\varphi} Z \xleftarrow{\sigma} N$. Two roofs $r_1 = (Z_1, \varphi_1, \sigma_1)$ and $r_2 = (Z_2, \varphi_2, \sigma_2)$ from $M$ to $N$ are \emph{equivalent} ($r_1 \approx r_2$; \leandecl{VerdierRoofEq}{376}) if there exist a third module $W$ and morphisms $u_1 : Z_1 \to W$, $u_2 : Z_2 \to W$ such that $u_1 \circ \sigma_1$ is a quasi-isomorphism, $u_1 \circ \varphi_1 \sim u_2 \circ \varphi_2$, and $u_1 \circ \sigma_1 \sim u_2 \circ \sigma_2$. The identity roof $\mathrm{id}^{\mathrm{roof}}_M$ (\leandecl{VerdierRoof.\allowbreak id}{392}) is $M \xrightarrow{\mathrm{id}_M} M \xleftarrow{\mathrm{id}_M} M$. Two roofs $r_1 = (Z_1, \varphi_1, \sigma_1) : L \nrightarrow M$ and $r_2 = (Z_2, \varphi_2, \sigma_2) : M \nrightarrow N$ compose to a roof $r_3 = (Z_3, \varphi_3, \sigma_3) : L \nrightarrow N$ (\leandecl{VerdierComp}{402}) when there exist a quasi-isomorphism $v_1 : Z_1 \to Z_3$ and a morphism $v_2 : Z_2 \to Z_3$ satisfying $v_1 \circ \sigma_1 \sim v_2 \circ \varphi_2$, $\varphi_3 = v_1 \circ \varphi_1$, and $\sigma_3 = v_2 \circ \sigma_2$. Finally, $M$ and $N$ are \emph{Verdier-isomorphic} (\leandecl{VerdierIso}{413}) if there exist roofs $r : M \nrightarrow N$, $s : N \nrightarrow M$, $c_1 : M \nrightarrow M$, and $c_2 : N \nrightarrow N$ such that $r$ and $s$ compose to $c_1$ with $c_1 \approx \mathrm{id}^{\mathrm{roof}}_M$, while $s$ and $r$ compose to $c_2$ with $c_2 \approx \mathrm{id}^{\mathrm{roof}}_N$.
+
+Recall that if $\varphi \sim \psi : M \to N$, then $H^n(\varphi) = H^n(\psi)$ (\leandecl{DG\allowbreak Homotopic.\allowbreak co\allowbreak homology\allowbreak Map\string_\allowbreak eq}{646}): for any $z \in Z^n(M)$, $\varphi^n(z) - \psi^n(z) = d_N^{n-1}(h^n(z)) + h^{n+1}(0) = d_N^{n-1}(h^n(z)) \in B^n(N)$. Consequently, if $\varphi \sim \psi$ and $\varphi$ is a quasi-isomorphism, so is $\psi$, and the two-out-of-three property holds for quasi-isomorphisms.
+
+For any morphism $\varphi : M \to N$, define its \emph{mapping cone} $\mathrm{Cone}(\varphi)$ (\leandecl{mappingCone}{769}) and \emph{mapping cylinder} $\mathrm{Cyl}(\varphi)$ (\leandecl{mappingCylinder}{862}) by
+
+\begin{equation}\label{eq:4}
+\mathrm{Cone}(\varphi)^n = M^{n+1} \oplus N^n, \qquad d_{\mathrm{Cone}}^n(m, y) = \bigl(-d_M^{n+1}(m),\; \varphi^{n+1}(m) + d_N^n(y)\bigr),
+\end{equation}
+
+\begin{equation}\label{eq:5}
+a \cdot_{\mathrm{Cone}} (m, y) = \bigl((-1)^{|i|} a \cdot m,\; a \cdot y\bigr) \qquad (a \in A^i,\; m \in M^{j+1},\; y \in N^j),
+\end{equation}
+
+and
+
+\begin{equation}\label{eq:6}
+\mathrm{Cyl}(\varphi)^n = M^n \oplus M^{n+1} \oplus N^n, \quad d_{\mathrm{Cyl}}^n(m_0, m_1, y) = \bigl(d_M^n(m_0) - m_1,\; -d_M^{n+1}(m_1),\; \varphi^{n+1}(m_1) + d_N^n(y)\bigr),
+\end{equation}
+
+\begin{equation}\label{eq:7}
+a \cdot_{\mathrm{Cyl}} (m_0, m_1, y) = \bigl(a \cdot m_0,\; (-1)^{|i|} a \cdot m_1,\; a \cdot y\bigr) \qquad (a \in A^i).
+\end{equation}
+
+Direct computation shows that both satisfy $d^2 = 0$, unital associativity, and the graded Leibniz rule~\eqref{eq:2}: on the first shifted factor of $\mathrm{Cone}(\varphi)$,
+\[
+-d_M\bigl((-1)^{|i|} a \cdot m\bigr) = -(-1)^{|i|} d_A(a) \cdot m - a \cdot d_M(m) = (-1)^{|i+1|} d_A(a) \cdot m + (-1)^{|i|}\bigl((-1)^{|i|} a \cdot (-d_M m)\bigr),
+\]
+and on the second factor, $\varphi((-1)^{|i|} a \cdot m) + d_N(a \cdot y) = d_A(a) \cdot y + (-1)^{|i|} a \cdot (\varphi(m) + d_N(y))$; on the first factor of $\mathrm{Cyl}(\varphi)$, $d_M(a \cdot m_0) - (-1)^{|i|} a \cdot m_1 = d_A(a) \cdot m_0 + (-1)^{|i|} a \cdot (d_M(m_0) - m_1)$.
+
+\begin{lemma}[{Mapping-cylinder retraction and left Ore homotopy square}]
+Let $A$ be any cohomological differential graded $S$-algebra.
+\begin{enumerate}
+\item (Mapping-cylinder deformation retraction.) For every morphism $\varphi : M \to N$, the back inclusion $j : N \to \mathrm{Cyl}(\varphi)$, $j^n(y) = (0, 0, y)$, and the cylinder projection $p : \mathrm{Cyl}(\varphi) \to N$, $p^n(m_0, m_1, y) = \varphi^n(m_0) + y$, are strict morphisms satisfying $p \circ j = \mathrm{id}_N$ and $j \circ p \sim \mathrm{id}_{\mathrm{Cyl}(\varphi)}$; in particular $j$ is a quasi-isomorphism, and whenever $\varphi$ is a quasi-isomorphism the pair $(j \circ \varphi, j)$ forms a quasi-isomorphism cospan $M \to \mathrm{Cyl}(\varphi) \leftarrow N$.
+\item (Left Ore square via mapping cone.) For any morphisms $\varphi : L \to M$ and $\sigma : L \to N$ with $\sigma$ a quasi-isomorphism, there exist a module $W$, a quasi-isomorphism $\tau : M \to W$, and a morphism $\psi : N \to W$ with $\tau \circ \varphi \sim \psi \circ \sigma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1, $j$ and $p$ commute with the graded $A$-action, and $p^{n+1}(d_{\mathrm{Cyl}}^n(m_0, m_1, y)) = \varphi^{n+1}(d_M^n(m_0) - m_1) + \varphi^{n+1}(m_1) + d_N^n(y) = d_N^n(\varphi^n(m_0) + y) = d_N^n(p^n(m_0, m_1, y))$, while $p \circ j = \mathrm{id}_N$ directly. The degree-$(-1)$ maps $k^n : \mathrm{Cyl}(\varphi)^n \to \mathrm{Cyl}(\varphi)^{n-1}$, $k^n(m_0, m_1, y) = (0, m_0, 0)$, satisfy $k^{i+j}(a \cdot_{\mathrm{Cyl}} (m_0, m_1, y)) = (0, a \cdot m_0, 0) = (-1)^{|i|} a \cdot_{\mathrm{Cyl}} (0, m_0, 0)$ and
+\begin{align*}
+(d_{\mathrm{Cyl}}^{n-1} k^n + k^{n+1} d_{\mathrm{Cyl}}^n)(m_0, m_1, y)
+&= (-m_0, -d_M^n(m_0), \varphi^n(m_0)) + (0, d_M^n(m_0) - m_1, 0) \\
+&= j^n(p^n(m_0, m_1, y)) - (m_0, m_1, y),
+\end{align*}
+so $j \circ p \sim \mathrm{id}_{\mathrm{Cyl}(\varphi)}$. Hence $H^n(p)$ and $H^n(j)$ are mutually inverse bijections for every $n \in \mathbb{Z}$, proving that $j$ (and therefore $j \circ \varphi$ whenever $\varphi$ is a quasi-isomorphism) is a quasi-isomorphism.
+
+For part 2, form the direct product module $M \oplus N$ with degreewise differential and action, and define the strict morphism $\alpha = (\varphi, -\sigma) : L \to M \oplus N$. Set $W = \mathrm{Cone}(\alpha)$, so that $W^n = L^{n+1} \oplus M^n \oplus N^n$ with $d_W^n(\ell, m, y) = (-d_L^{n+1}(\ell), \varphi^{n+1}(\ell) + d_M^n(m), -\sigma^{n+1}(\ell) + d_N^n(y))$. The canonical inclusions $\tau : M \to W$, $m \mapsto (0, m, 0)$, and $\psi : N \to W$, $y \mapsto (0, 0, y)$, are strict morphisms, and $h^n : L^n \to W^{n-1}$, $h^n(x) = (x, 0, 0)$, satisfies $h^{i+j}(a \cdot x) = (a \cdot x, 0, 0) = (-1)^{|i|}((-1)^{|i|} a \cdot x, 0, 0) = (-1)^{|i|} a \cdot_W h^j(x)$ and
+\[
+d_W^{n-1}(h^n(x)) + h^{n+1}(d_L^n(x)) = \bigl(-d_L^n(x),\; \varphi^n(x),\; -\sigma^n(x)\bigr) + \bigl(d_L^n(x),\; 0,\; 0\bigr) = \tau^n(\varphi^n(x)) - \psi^n(\sigma^n(x)),
+\]
+so $\tau \circ \varphi \sim \psi \circ \sigma$. To check that $\tau$ is a quasi-isomorphism, fix $n \in \mathbb{Z}$. For injectivity of $H^n(\tau)$, if $z \in Z^n(M)$ satisfies $(0, z, 0) = d_W^{n-1}(\ell, m_0, y_0)$, then $d_L^n(\ell) = 0$, $\varphi^n(\ell) + d_M^{n-1}(m_0) = z$, and $\sigma^n(\ell) = d_N^{n-1}(y_0) \in B^n(N)$; injectivity of $H^n(\sigma)$ gives $\ell = d_L^{n-1}(u)$, whence $z = d_M^{n-1}(\varphi^{n-1}(u) + m_0) \in B^n(M)$. For surjectivity of $H^n(\tau)$, let $(\ell, m, y) \in Z^n(W)$, so $d_L^{n+1}(\ell) = 0$, $\varphi^{n+1}(\ell) + d_M^n(m) = 0$, and $\sigma^{n+1}(\ell) = d_N^n(y) \in B^{n+1}(N)$. Injectivity of $H^{n+1}(\sigma)$ yields $u \in L^n$ with $d_L^n(u) = \ell$. Then $d_N^n(y - \sigma^n(u)) = d_N^n(y) - \sigma^{n+1}(\ell) = 0$, so surjectivity of $H^n(\sigma)$ yields $w \in Z^n(L)$ and $v \in N^{n-1}$ with $\sigma^n(w) - (y - \sigma^n(u)) = d_N^{n-1}(v)$. Setting $\widetilde{m} = m + \varphi^n(u + w) \in M^n$, one has $d_M^n(\widetilde{m}) = d_M^n(m) + \varphi^{n+1}(\ell) + 0 = 0$ and
+\[
+\tau^n(\widetilde{m}) - (\ell, m, y) = \bigl(-\ell,\; \varphi^n(u + w),\; -y\bigr) = d_W^{n-1}(u + w, 0, v),
+\]
+since $-d_L^n(u + w) = -\ell$ and $-\sigma^n(u + w) + d_N^{n-1}(v) = -y$. Hence $H^n(\tau)([\widetilde{m}]) = [(\ell, m, y)]$.
+\end{proof}
+
+\begin{lemma}[{Two-step quasi-isomorphism cospan characterization and transitivity}]
+Let $A$ be any cohomological differential graded $S$-algebra.
+\begin{enumerate}
+\item Two modules $M$ and $N$ are Verdier-isomorphic in $\mathrm{K}(A)[\mathrm{Qis}^{-1}]$ if and only if there exists a single two-step cospan $M \xrightarrow{\varphi} Z \xleftarrow{\sigma} N$ in which both $\varphi$ and $\sigma$ are quasi-isomorphisms.
+\item The existence of such a two-step quasi-isomorphism cospan is an equivalence relation on left differential graded $A$-modules.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1, associate to every right Verdier roof $r = (Z, \varphi, \sigma) : X \nrightarrow Y$ the induced $S$-linear cohomology map $\widehat{H}^n(r) = H^n(\sigma)^{-1} \circ H^n(\varphi) : H^n(X) \to H^n(Y)$ ($n \in \mathbb{Z}$), noting $\widehat{H}^n(\mathrm{id}^{\mathrm{roof}}_X) = \mathrm{id}_{H^n(X)}$. If $r_1 \approx r_2$ via $(W, u_1, u_2)$, then $H^n(u_1 \circ \sigma_1) = H^n(u_1) \circ H^n(\sigma_1)$ is bijective (so $H^n(u_1)$ is also bijective, since $H^n(\sigma_1)$ is) and $H^n(u_1) H^n(\varphi_1) = H^n(u_2) H^n(\varphi_2)$, $H^n(u_1) H^n(\sigma_1) = H^n(u_2) H^n(\sigma_2)$; hence $H^n(u_2 \circ \sigma_2)$ is bijective and $\widehat{H}^n(r_1) = H^n(u_1 \circ \sigma_1)^{-1} H^n(u_1 \circ \varphi_1) = H^n(u_2 \circ \sigma_2)^{-1} H^n(u_2 \circ \varphi_2) = \widehat{H}^n(r_2)$. If $r_1 : X \nrightarrow Y$ and $r_2 : Y \nrightarrow T$ compose to $r_3 : X \nrightarrow T$ via $(v_1, v_2)$, then $H^n(v_1)$ is bijective and $H^n(v_1) H^n(\sigma_1) = H^n(v_2) H^n(\varphi_2)$, so \[ H^n(v_2) H^n(\sigma_2) \widehat{H}^n(r_2) \widehat{H}^n(r_1) = H^n(v_2) H^n(\varphi_2) H^n(\sigma_1)^{-1} H^n(\varphi_1) = H^n(v_1) H^n(\varphi_1), \] which gives $\widehat{H}^n(r_3) = \widehat{H}^n(r_2) \circ \widehat{H}^n(r_1)$. Now suppose $M$ and $N$ are Verdier-isomorphic via $(r, s, c_1, c_2)$ with $r = (Z, \varphi, \sigma)$. Then $\widehat{H}^n(s) \circ \widehat{H}^n(r) = \widehat{H}^n(c_1) = \mathrm{id}_{H^n(M)}$ and $\widehat{H}^n(r) \circ \widehat{H}^n(s) = \widehat{H}^n(c_2) = \mathrm{id}_{H^n(N)}$, so $\widehat{H}^n(r)$ is bijective; because $H^n(\sigma)$ is already bijective, $H^n(\varphi) = H^n(\sigma) \circ \widehat{H}^n(r)$ is also bijective for every $n \in \mathbb{Z}$, making $\varphi$ a quasi-isomorphism and $M \xrightarrow{\varphi} Z \xleftarrow{\sigma} N$ a two-step quasi-isomorphism cospan. Conversely, given any cospan $M \xrightarrow{\varphi} Z \xleftarrow{\sigma} N$ with $\varphi$ and $\sigma$ both quasi-isomorphisms, the roofs $r = (Z, \varphi, \sigma) : M \nrightarrow N$ and $s = (Z, \sigma, \varphi) : N \nrightarrow M$ compose via $(\mathrm{id}_Z, \mathrm{id}_Z)$ to $c_1 = (Z, \varphi, \varphi) : M \nrightarrow M$ and in reverse order to $c_2 = (Z, \sigma, \sigma) : N \nrightarrow N$, while $(Z, \mathrm{id}_Z, \varphi)$ witnesses $c_1 \approx \mathrm{id}^{\mathrm{roof}}_M$ and $(Z, \mathrm{id}_Z, \sigma)$ witnesses $c_2 \approx \mathrm{id}^{\mathrm{roof}}_N$; thus $M$ and $N$ are Verdier-isomorphic.
+
+For part 2, reflexivity holds via $M \xrightarrow{\mathrm{id}_M} M \xleftarrow{\mathrm{id}_M} M$ and symmetry by swapping the two legs. For transitivity, given quasi-isomorphism cospans $L \xrightarrow{\varphi_1} Z_1 \xleftarrow{\sigma_1} M$ and $M \xrightarrow{\varphi_2} Z_2 \xleftarrow{\sigma_2} N$, apply Lemma 2.1(2) to $\varphi_2 : M \to Z_2$ and the quasi-isomorphism $\sigma_1 : M \to Z_1$ to obtain a module $W$, a quasi-isomorphism $\tau : Z_2 \to W$, and a morphism $\psi : Z_1 \to W$ with $\tau \circ \varphi_2 \sim \psi \circ \sigma_1$. For every $n \in \mathbb{Z}$, $H^n(\psi) \circ H^n(\sigma_1) = H^n(\tau) \circ H^n(\varphi_2)$ is a composite of two bijections and $H^n(\sigma_1)$ is bijective, so $H^n(\psi)$ is bijective; thus $\psi$ is a quasi-isomorphism, and $L \xrightarrow{\psi \circ \varphi_1} W \xleftarrow{\tau \circ \sigma_2} N$ is a two-step quasi-isomorphism cospan from $L$ to $N$.
+\end{proof}
+
+\begin{theorem}[{Verdier localization equivalence; \leandecl{derived\allowbreak Iso\string_\allowbreak iff\string_\allowbreak verdierIso}{1361}}]
+For every commutative ring $S$, every cohomological differential graded $S$-algebra $A$, and all left differential graded $A$-modules $M$ and $N$, one has $M \simeq_{\mathrm{D}(A)} N$ if and only if $M$ and $N$ are Verdier-isomorphic in $\mathrm{K}(A)[\mathrm{Qis}^{-1}]$.
+\end{theorem}
+
+\begin{proof}
+By Lemma 2.2(1), $M$ and $N$ are Verdier-isomorphic if and only if there exists a two-step quasi-isomorphism cospan $M \xrightarrow{\varphi} Z \xleftarrow{\sigma} N$. Every such cospan is a two-step zigzag combining the forward quasi-isomorphism $\varphi : M \to Z$ and the backward quasi-isomorphism $\sigma : N \to Z$, hence implies $M \simeq_{\mathrm{D}(A)} N$. Conversely, by Lemma 2.2(2) the existence of a two-step quasi-isomorphism cospan is an equivalence relation, and for every generator quasi-isomorphism $\varphi : X \to Y$, Lemma 2.1(1) furnishes the quasi-isomorphism cospan $X \xrightarrow{j \circ \varphi} \mathrm{Cyl}(\varphi) \xleftarrow{j} Y$ (and $X \xrightarrow{\varphi} Y \xleftarrow{\mathrm{id}_Y} Y$ already suffices directly). Induction along the equivalence closure defining $M \simeq_{\mathrm{D}(A)} N$ concludes the proof.
+\end{proof}
+
+\begin{corollary}[{Invariance of cohomology; \leandecl{derived\allowbreak Iso\string_\allowbreak co\allowbreak homology\string_\allowbreak linear\allowbreak Equiv}{1383}}]
+If $M \simeq_{\mathrm{D}(A)} N$, then $H^n(M) \cong_S H^n(N)$ as $S$-modules for every $n \in \mathbb{Z}$.
+\end{corollary}
+
+\begin{proof}
+Every quasi-isomorphism $\varphi : X \to Y$ yields the $S$-linear isomorphism $H^n(\varphi) : H^n(X) \xrightarrow{\sim} H^n(Y)$; induction along the equivalence closure extends this to all $M \simeq_{\mathrm{D}(A)} N$ (equivalently, $\widehat{H}^n(r)$ in Theorem 2.1 furnishes the isomorphism directly).
+\end{proof}
+
+\section{Higher Bidegree Massey Operations and the Shared-Ladder Disproof}
+
+\subsection{The three-dimensional trivial-extension algebra and unified Massey chains}
+
+Fix a commutative ring $S$ and integers $p \ge 1$ and $q \ge 1$. Define the cohomological differential graded $S$-algebra $A_{p,q}$ (\leandecl{biGenDGAlg}{1651}) as the square-zero trivial extension of $S$ in degrees $-p$ and $q$:
+
+\begin{equation}\label{eq:8}
+A_{p,q}^0 = S \cdot 1, \qquad A_{p,q}^{-p} = S \cdot x, \qquad A_{p,q}^q = S \cdot y, \qquad A_{p,q}^n = 0 \;\; (n \notin \{-p, 0, q\}),
+\end{equation}
+
+with zero differential $d_{A_{p,q}} = 0$, unit $1 \in A_{p,q}^0$, and multiplication determined by $1 \cdot a = a = a \cdot 1$ and
+
+\begin{equation}\label{eq:9}
+x^2 = x y = y x = y^2 = 0.
+\end{equation}
+
+Because $-p < 0 < q$, the three degrees $-p, 0, q$ are pairwise distinct, every product of two homogeneous elements of nonzero degree vanishes, and all axioms collapse: $A_{p,q}$ is supported in $[-p, q]$, bounded, connected ($A_{p,q}^0 = S \cdot 1$), degreewise finite-free of rank $1$ in $\{-p, 0, q\}$ and $0$ elsewhere (total $S$-rank $3$), strictly commutative, and strictly graded-commutative in every characteristic (\leandecl{biGenDGAlg\string_\allowbreak properties}{1679}): if $i$ and $j$ are both nonzero then $a b = 0 = b a$, if $i = 0$ or $j = 0$ then $(-1)^{|i||j|} = 1$ and $b a = a b$, and if $i$ is odd then $i \neq 0$, so $a^2 = 0$.
+
+To treat both $A_{p,q}$ ($p \ge 1$, $q \ge 2$) and the non-connected algebra $B_q$ of Section 6 ($p = 0$, $q \ge 2$) by a single theorem, let $A$ be \emph{any} cohomological differential graded $S$-algebra, let $p \ge 0$ and $q \ge 2$ be integers, and let $x \in A^{-p}$ and $y \in A^q$ be cocycles ($d_A^{-p}(x) = 0$, $d_A^q(y) = 0$) satisfying
+
+\begin{equation}\label{eq:10}
+x^2 = 0, \qquad y x = 0, \qquad y^2 = 0.
+\end{equation}
+
+By the graded Leibniz rule~\eqref{eq:2} and $d_A(x) = d_A(y) = 0$, for any left differential graded $A$-module $X$ and any homogeneous $w \in X^n$,
+
+\begin{equation}\label{eq:11}
+d_X(x \cdot w) = (-1)^p x \cdot d_X(w), \qquad d_X(y \cdot w) = (-1)^q y \cdot d_X(w).
+\end{equation}
+
+In particular, multiplication by $x$ or $y$ maps cocycles to cocycles and coboundaries to coboundaries. Given an integer $r \ge 1$ with $r(p + 1) \ge 2$ (which holds for every $r \ge 1$ when $p \ge 1$, and for every $r \ge 2$ when $p = 0$), set $K_r = r(q - 1) \ge 1$ and $J_r = r(p + 1) - 1 \ge 1$, and introduce the negative-degree ladders
+
+\begin{equation}\label{eq:12}
+m_k = -(k + 1)(p + 1) - 1 \;\; (0 \le k < K_r), \qquad n_{r,j} = -r(q - 1)(p + 1) + (j + 1)(q - 1) - 1 \;\; (0 \le j < J_r).
+\end{equation}
+
+Observe the exact degree transitions:
+\begin{itemize}
+\item $m_0 + 1 = -p - 1 = \deg(x) + (-1)$, and $m_{k+1} + 1 = m_k - p = \deg(x) + m_k$ for all $k \ge 0$;
+\item $n_{r,0} + 1 = -K_r(p + 1) + (q - 1) = q + m_{K_r - 1} = \deg(y) + m_{K_r - 1}$;
+\item $n_{r,j+1} + 1 = n_{r,j} + q = \deg(y) + n_{r,j}$ for all $j \ge 0$;
+\item $q + n_{r, J_r - 1} = q - r(q - 1)(p + 1) + (r(p + 1) - 1)(q - 1) - 1 = q - (q - 1) - 1 = 0$.
+\end{itemize}
+
+Furthermore, every cochain degree in~\eqref{eq:12} satisfies $m_k \le -2$ and $n_{r,j} \le -2$: indeed $m_k = -(k + 1)(p + 1) - 1 \le -1 - 1 = -2$, and for $0 \le j \le J_r - 1 = r(p + 1) - 2$, one has $(j + 1) - r(p + 1) \le -1$, so $n_{r,j} = ((j + 1) - r(p + 1))(q - 1) - 1 \le -(q - 1) - 1 = -q \le -2$. Similarly, for the differential target degrees:
+\begin{itemize}
+\item $m_0 + 1 = -p - 1$ lies outside $\{-1, 0\}$ when $p \ge 1$, and equals $-1$ when $p = 0$;
+\item $m_{k+1} + 1 = -(k + 2)(p + 1) \le -2$ for all $k \ge 0$ (even when $p = 0$);
+\item $n_{r,0} + 1 = (1 - r(p + 1))(q - 1) \le -(q - 1) \le -1$ (strictly $\le -2$ except when $r(p + 1) = 2$ and $q = 2$, where $n_{r,0} + 1 = -1$);
+\item $n_{r,j+1} + 1 = (j + 2 - r(p + 1))(q - 1) \le -(q - 1) \le -1$ for all $0 \le j \le J_r - 2$ (strictly $\le -2$ except possibly at the penultimate step $j = J_r - 2$ when $q = 2$, where $n_{r, J_r - 1} + 1 = -1$).
+\end{itemize}
+
+For classes $\xi \in H^{-1}(X)$ and $\eta \in H^0(X)$, a \emph{defining Massey chain} for $(p, q, x, y, r, \xi, \eta)$ on $X$ (\leandecl{MasseyChain}{1788}) consists of a representative cocycle $z \in Z^{-1}(X)$ with $[z] = \xi$, a downward cochain sequence $\alpha_k \in X^{m_k}$ ($0 \le k < K_r$), and an upward cochain sequence $\beta_j \in X^{n_{r,j}}$ ($0 \le j < J_r$) satisfying
+
+\begin{equation}\label{eq:13}
+d_X(\alpha_0) = x \cdot z, \qquad d_X(\alpha_{k+1}) = x \cdot \alpha_k \;\; (0 \le k \le K_r - 2),
+\end{equation}
+
+\begin{equation}\label{eq:14}
+d_X(\beta_0) = y \cdot \alpha_{K_r - 1}, \qquad d_X(\beta_{j+1}) = y \cdot \beta_j \;\; (0 \le j \le J_r - 2),
+\end{equation}
+
+together with $y \cdot \beta_{J_r - 1} \in Z^0(X)$ and $[y \cdot \beta_{J_r - 1}] = \eta \in H^0(X)$. (Note that $y \cdot \beta_{J_r - 1} \in Z^0(X)$ is actually automatic from \eqref{eq:11}, \eqref{eq:10}, and \eqref{eq:13}--\eqref{eq:14}: when $J_r = 1$, $d_X(y \cdot \beta_0) = (-1)^q y \cdot (y \cdot \alpha_{K_r - 1}) = (-1)^q y^2 \cdot \alpha_{K_r - 1} = 0$, and when $J_r \ge 2$, $d_X(y \cdot \beta_{J_r - 1}) = (-1)^q y \cdot (y \cdot \beta_{J_r - 2}) = (-1)^q y^2 \cdot \beta_{J_r - 2} = 0$.) On $X \in \mathrm{DGMod}(A_{p,q})$, write $\mathrm{MasseyRel}_{p,q,r}(X, \xi, \eta)$ (\leandecl{MasseyRel}{1817}) for the existence of a defining Massey chain with respect to the canonical generators $x \in A_{p,q}^{-p}$ and $y \in A_{p,q}^q$. Say that $X$ has \emph{two-term cohomology} (\leandecl{HasTwoTerm\allowbreak Cohomology}{1823}) if $H^n(X) = 0$ for every $n \in \mathbb{Z} \setminus \{-1, 0\}$.
+
+\subsection{Single-valuedness, quasi-isomorphism invariance, and bounded-below vanishing}
+
+The following key vanishing lemma drives both single-valuedness and bounded-below collapse.
+
+\begin{lemma}[{Exactness propagation along homogeneous Massey chains}]
+Assume~\eqref{eq:10}, $p \ge 0$, $q \ge 2$, $r \ge 1$, $r(p + 1) \ge 2$, and suppose $X$ has two-term cohomology. If $(\alpha_k)_{k < K_r}$ and $(\beta_j)_{j < J_r}$ satisfy $d_X(\alpha_0) \in x \cdot B^{-1}(X)$, $d_X(\alpha_{k+1}) = x \cdot \alpha_k$ for $0 \le k \le K_r - 2$, $d_X(\beta_0) = y \cdot \alpha_{K_r - 1}$, and $d_X(\beta_{j+1}) = y \cdot \beta_j$ for $0 \le j \le J_r - 2$, then:
+\begin{enumerate}
+\item For every $0 \le k < K_r$, one has $\alpha_k \in B^{m_k}(X) + x \cdot X^{m_k + p}$.
+\item For every $0 \le j < J_r$, one has $\beta_j \in B^{n_{r,j}}(X) + y \cdot X^{n_{r,j} - q}$.
+\item Consequently $y \cdot \beta_{J_r - 1} \in B^0(X)$, so $[y \cdot \beta_{J_r - 1}] = 0$ in $H^0(X)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1, induct on $k$. At $k = 0$, write $d_X(\alpha_0) = x \cdot d_X(w)$ with $w \in X^{-2}$. By~\eqref{eq:11}, $d_X(\alpha_0 - (-1)^p x \cdot w) = x \cdot d_X(w) - x \cdot d_X(w) = 0$, so $\alpha_0 - (-1)^p x \cdot w \in Z^{m_0}(X)$. Since $m_0 = -p - 2 \le -2 \notin \{-1, 0\}$, two-term cohomology gives $Z^{m_0}(X) = B^{m_0}(X)$, so $\alpha_0 = d_X(u_0) + (-1)^p x \cdot w$ for some $u_0 \in X^{m_0 - 1}$. For the inductive step from $k$ to $k + 1 < K_r$, write $\alpha_k = d_X(u_k) + x \cdot v_k$. Using $x^2 = 0$ and~\eqref{eq:11},
+\[
+d_X(\alpha_{k+1}) = x \cdot d_X(u_k) + x^2 \cdot v_k = d_X\bigl((-1)^p x \cdot u_k\bigr),
+\]
+so $\alpha_{k+1} - (-1)^p x \cdot u_k \in Z^{m_{k+1}}(X) = B^{m_{k+1}}(X)$ (because $m_{k+1} \le -2 \notin \{-1, 0\}$), giving $\alpha_{k+1} = d_X(u_{k+1}) + (-1)^p x \cdot u_k$.
+
+For part 2, induct on $j$. At $j = 0$, write $\alpha_{K_r - 1} = d_X(u) + x \cdot v$ by part 1. Using $y x = 0$ from \eqref{eq:10} and \eqref{eq:11},
+\[
+d_X(\beta_0) = y \cdot d_X(u) + (y x) \cdot v = d_X\bigl((-1)^q y \cdot u\bigr),
+\]
+so $\beta_0 - (-1)^q y \cdot u \in Z^{n_{r,0}}(X) = B^{n_{r,0}}(X)$ because $n_{r,0} \le -2 \notin \{-1, 0\}$. Thus $\beta_0 = d_X(t_0) + (-1)^q y \cdot u$. For the inductive step from $j$ to $j + 1 < J_r$ (including the boundary case $q = 2$, $j + 1 = J_r - 1$, where $n_{r, J_r - 1} = -2$ is still strictly less than $-1$), write $\beta_j = d_X(t_j) + y \cdot s_j$. Using $y^2 = 0$ and~\eqref{eq:11},
+\[
+d_X(\beta_{j+1}) = y \cdot d_X(t_j) + y^2 \cdot s_j = d_X\bigl((-1)^q y \cdot t_j\bigr),
+\]
+so $\beta_{j+1} - (-1)^q y \cdot t_j \in Z^{n_{r,j+1}}(X) = B^{n_{r,j+1}}(X)$ because $n_{r,j+1} \le -2 \notin \{-1, 0\}$, giving $\beta_{j+1} = d_X(t_{j+1}) + (-1)^q y \cdot t_j$.
+
+For part 3, apply part 2 at $j = J_r - 1$: writing $\beta_{J_r - 1} = d_X(t) + y \cdot s$ (note that at $J_r - 1 = 0$ the second term is $(-1)^q y \cdot u$, still in $y \cdot X^{-q}$), one obtains from $y^2 = 0$ and~\eqref{eq:11} that $y \cdot \beta_{J_r - 1} = y \cdot d_X(t) + y^2 \cdot s = d_X((-1)^q y \cdot t) \in B^0(X)$.
+\end{proof}
+
+\begin{theorem}[{Uniqueness for $\Phi_{p,q,r}$; \leandecl{massey\allowbreak Rel\string_\allowbreak unique}{2389}}]
+Under hypotheses~\eqref{eq:10} with $p \ge 0$, $q \ge 2$, $r \ge 1$, and $r(p + 1) \ge 2$, let $X$ be a left differential graded $A$-module with two-term cohomology. If $(p, q, x, y, r, \xi, \eta_1)$ and $(p, q, x, y, r, \xi, \eta_2)$ both admit defining Massey chains on $X$, then $\eta_1 = \eta_2$ in $H^0(X)$. In particular, for $p \ge 1$, $q \ge 2$, and $r \ge 1$, $\mathrm{MasseyRel}_{p,q,r}(X, -, -)$ is the graph of a partially defined single-valued operation $\Phi_{p,q,r} : H^{-1}(X) \rightharpoonup H^0(X)$ sending $0$ to $0$.
+\end{theorem}
+
+\begin{proof}
+Let $(z, \alpha, \beta)$ and $(z', \alpha', \beta')$ be defining chains for $(\xi, \eta_1)$ and $(\xi, \eta_2)$. Since $[z'] = \xi = [z]$ in $H^{-1}(X)$, $z' - z \in B^{-1}(X)$. Hence the difference cochains $\widetilde{\alpha}_k = \alpha'_k - \alpha_k$ and $\widetilde{\beta}_j = \beta'_j - \beta_j$ satisfy $d_X(\widetilde{\alpha}_0) = x \cdot (z' - z) \in x \cdot B^{-1}(X)$, $d_X(\widetilde{\alpha}_{k+1}) = x \cdot \widetilde{\alpha}_k$, $d_X(\widetilde{\beta}_0) = y \cdot \widetilde{\alpha}_{K_r - 1}$, and $d_X(\widetilde{\beta}_{j+1}) = y \cdot \widetilde{\beta}_j$. By Lemma 3.1(3), $y \cdot \beta'_{J_r - 1} - y \cdot \beta_{J_r - 1} = y \cdot \widetilde{\beta}_{J_r - 1} \in B^0(X)$, so $\eta_2 - \eta_1 = 0$.
+\end{proof}
+
+\begin{theorem}[{Two-way quasi-isomorphism invariance; \leandecl{massey\allowbreak Rel\string_\allowbreak quasi\allowbreak Iso\string_\allowbreak iff}{2406}}]
+Under hypotheses~\eqref{eq:10} with $p \ge 0$, $q \ge 2$, $r \ge 1$, and $r(p + 1) \ge 2$, let $\varphi : X \to Y$ be a quasi-isomorphism of left differential graded $A$-modules, where $Y$ (and therefore also $X$) has two-term cohomology. For all $\xi \in H^{-1}(X)$ and $\eta \in H^0(X)$, there exists a defining Massey chain for $(\xi, \eta)$ on $X$ if and only if there exists a defining Massey chain for $(H^{-1}(\varphi)(\xi), H^0(\varphi)(\eta))$ on $Y$.
+\end{theorem}
+
+\begin{proof}
+First note that $H^n(X) = 0$ for every $n \notin \{-1, 0\}$ because $H^n(\varphi) : H^n(X) \to H^n(Y)$ is bijective.
+
+For the forward implication, if $(z, \alpha, \beta)$ is a defining chain for $(\xi, \eta)$ on $X$, then because $\varphi$ commutes with differentials and with multiplication by $x$ and $y$, the pushed-forward tuple $(\varphi^{-1}(z),\allowbreak (\varphi^{m_k}(\alpha_k))_k,\allowbreak (\varphi^{n_{r,j}}(\beta_j))_j)$ immediately satisfies \eqref{eq:13}--\eqref{eq:14} on $Y$ with $[\varphi^{-1}(z)] = H^{-1}(\varphi)(\xi)$ and $[y \cdot \varphi^{n_{r, J_r - 1}}(\beta_{J_r - 1})] = [\varphi^0(y \cdot \beta_{J_r - 1})] = H^0(\varphi)(\eta)$.
+
+For the converse implication, assume $(z^Y, \alpha^Y, \beta^Y)$ is a defining chain for $(H^{-1}(\varphi)(\xi), H^0(\varphi)(\eta))$ on $Y$, and pick a representative $z^X \in Z^{-1}(X)$ with $[z^X] = \xi$. Observe the following uniform exactness rule: if $c \in Z^\ell(X)$ with $\ell \le -1$ satisfies $\varphi^\ell(c) \in B^\ell(Y)$, then $c \in B^\ell(X)$. Indeed, when $\ell \le -2$ one already has $H^\ell(X) = 0$, and when $\ell = -1$ one has $H^{-1}(\varphi)([c]) = [\varphi^{-1}(c)] = 0$, so injectivity of $H^{-1}(\varphi)$ forces $[c] = 0$, that is, $c \in B^{-1}(X)$. This covers simultaneously the generic degrees $\ell \le -2$, the $p = 0$ initial degree $m_0 + 1 = -1$, and the $q = 2$ penultimate degree $n_{r, J_r - 1} + 1 = -1$.
+
+Construct $\alpha^X_k \in X^{m_k}$ ($0 \le k < K_r$) recursively together with the auxiliary exactness condition $\varphi^{m_k}(\alpha^X_k) - \alpha^Y_k \in B^{m_k}(Y) + x \cdot Y^{m_k + p}$:
+\begin{itemize}
+\item For $k = 0$, $x \cdot z^X \in Z^{m_0 + 1}(X)$ by~\eqref{eq:11}, and since $[\varphi^{-1}(z^X)] = H^{-1}(\varphi)(\xi) = [z^Y]$, write $\varphi^{-1}(z^X) - z^Y = d_Y(w)$ with $w \in Y^{-2}$. Then $\varphi^{m_0 + 1}(x \cdot z^X) = x \cdot z^Y + x \cdot d_Y(w) = d_Y(\alpha^Y_0 + (-1)^p x \cdot w) \in B^{m_0 + 1}(Y)$. Since $m_0 + 1 = -p - 1 \le -1$, the uniform exactness rule provides $\alpha^X_0 \in X^{m_0}$ with $d_X(\alpha^X_0) = x \cdot z^X$. Moreover, $d_Y(\varphi^{m_0}(\alpha^X_0) - \alpha^Y_0 - (-1)^p x \cdot w) = 0$; since $m_0 \le -2$ and $H^{m_0}(Y) = 0$, $\varphi^{m_0}(\alpha^X_0) - \alpha^Y_0 \in B^{m_0}(Y) + x \cdot Y^{m_0 + p}$.
+\item For $0 \le k \le K_r - 2$, given $\alpha^X_k$ with $\varphi^{m_k}(\alpha^X_k) - \alpha^Y_k = d_Y(u_k) + x \cdot v_k$, the element $x \cdot \alpha^X_k$ is a cocycle in degree $m_{k+1} + 1 \le -2$ by~\eqref{eq:11} and $x^2 = 0$: specifically, $d_X(x \cdot \alpha^X_k) = (-1)^p x \cdot d_X(\alpha^X_k)$, which equals $(-1)^p x^2 \cdot z^X = 0$ if $k = 0$ and $(-1)^p x^2 \cdot \alpha^X_{k-1} = 0$ if $k \ge 1$. Therefore $H^{m_{k+1} + 1}(X) = 0$ directly supplies $\alpha^X_{k+1} \in X^{m_{k+1}}$ with $d_X(\alpha^X_{k+1}) = x \cdot \alpha^X_k$. Furthermore, using $x^2 = 0$,
+\end{itemize}
+\[
+d_Y\bigl(\varphi^{m_{k+1}}(\alpha^X_{k+1}) - \alpha^Y_{k+1} - (-1)^p x \cdot u_k\bigr) = x \cdot (\varphi^{m_k}(\alpha^X_k) - \alpha^Y_k) - x \cdot d_Y(u_k) = x^2 \cdot v_k = 0,
+\]
+and since $m_{k+1} \le -2$ and $H^{m_{k+1}}(Y) = 0$, one gets $\varphi^{m_{k+1}}(\alpha^X_{k+1}) - \alpha^Y_{k+1} \in B^{m_{k+1}}(Y) + x \cdot Y^{m_{k+1} + p}$.
+
+Next construct $\beta^X_j \in X^{n_{r,j}}$ ($0 \le j < J_r$) recursively together with $\varphi^{n_{r,j}}(\beta^X_j) - \beta^Y_j \in B^{n_{r,j}}(Y) + y \cdot Y^{n_{r,j} - q}$:
+\begin{itemize}
+\item For $j = 0$, write $\varphi^{m_{K_r - 1}}(\alpha^X_{K_r - 1}) - \alpha^Y_{K_r - 1} = d_Y(u) + x \cdot v$. Using $y x = 0$ and~\eqref{eq:11}, $d_X(y \cdot \alpha^X_{K_r - 1}) = (-1)^q (y x) \cdot t = 0$ (where $t = z^X$ if $K_r = 1$ and $t = \alpha^X_{K_r - 2}$ if $K_r \ge 2$), so $y \cdot \alpha^X_{K_r - 1} \in Z^{n_{r,0} + 1}(X)$, and
+\end{itemize}
+\[
+\varphi^{n_{r,0} + 1}(y \cdot \alpha^X_{K_r - 1}) = y \cdot \alpha^Y_{K_r - 1} + y \cdot d_Y(u) + (y x) \cdot v = d_Y\bigl(\beta^Y_0 + (-1)^q y \cdot u\bigr) \in B^{n_{r,0} + 1}(Y).
+\]
+Since $n_{r,0} + 1 \le -1$, the uniform exactness rule (using injectivity of $H^{-1}(\varphi)$ in the boundary case $r(p + 1) = 2$, $q = 2$, and $H^{n_{r,0} + 1}(X) = 0$ otherwise) yields $\beta^X_0 \in X^{n_{r,0}}$ with $d_X(\beta^X_0) = y \cdot \alpha^X_{K_r - 1}$. Then $\varphi^{n_{r,0}}(\beta^X_0) - \beta^Y_0 - (-1)^q y \cdot u \in Z^{n_{r,0}}(Y) = B^{n_{r,0}}(Y)$ (since $n_{r,0} \le -2$), giving $\varphi^{n_{r,0}}(\beta^X_0) - \beta^Y_0 \in B^{n_{r,0}}(Y) + y \cdot Y^{n_{r,0} - q}$.
+\begin{itemize}
+\item For $0 \le j \le J_r - 2$, given $\beta^X_j$ with $\varphi^{n_{r,j}}(\beta^X_j) - \beta^Y_j = d_Y(t_j) + y \cdot s_j$, the element $y \cdot \beta^X_j$ lies in $Z^{n_{r,j+1} + 1}(X)$ by~\eqref{eq:11} and $y^2 = 0$, and
+\end{itemize}
+\[
+\varphi^{n_{r,j+1} + 1}(y \cdot \beta^X_j) = y \cdot \beta^Y_j + y \cdot d_Y(t_j) + y^2 \cdot s_j = d_Y\bigl(\beta^Y_{j+1} + (-1)^q y \cdot t_j\bigr) \in B^{n_{r,j+1} + 1}(Y).
+\]
+Since $n_{r,j+1} + 1 \le -1$ (equal to $-1$ precisely when $q = 2$ and $j = J_r - 2$, and $\le -2$ otherwise), the uniform exactness rule furnishes $\beta^X_{j+1} \in X^{n_{r,j+1}}$ with $d_X(\beta^X_{j+1}) = y \cdot \beta^X_j$, and $\varphi^{n_{r,j+1}}(\beta^X_{j+1}) - \beta^Y_{j+1} - (-1)^q y \cdot t_j \in Z^{n_{r,j+1}}(Y) = B^{n_{r,j+1}}(Y)$ (since $n_{r,j+1} \le -2$).
+
+Finally, $(z^X, \alpha^X, \beta^X)$ is a defining chain on $X$ for $(\xi, \eta')$ with $\eta' = [y \cdot \beta^X_{J_r - 1}] \in H^0(X)$, since $d_X(y \cdot \beta^X_{J_r - 1}) = (-1)^q y^2 \cdot w = 0$. By the forward implication already proved and Theorem 3.1 on $Y$, $H^0(\varphi)(\eta') = H^0(\varphi)(\eta)$ (equivalently, writing $\varphi(\beta^X_{J_r - 1}) - \beta^Y_{J_r - 1} = d_Y(t) + y \cdot s$ gives $\varphi^0(y \cdot \beta^X_{J_r - 1}) - y \cdot \beta^Y_{J_r - 1} = d_Y((-1)^q y \cdot t) \in B^0(Y)$). Injectivity of $H^0(\varphi)$ yields $\eta' = \eta$, completing the proof.
+\end{proof}
+
+\begin{theorem}[{Vanishing on bounded-below modules; \leandecl{massey\allowbreak Rel\string_\allowbreak eq\string_\allowbreak zero\string_\allowbreak of\string_\allowbreak isBounded\allowbreak Below}{2424}}]
+Assume~\eqref{eq:10} with $p \ge 0$, $q \ge 2$, and let $X$ be a left differential graded $A$-module with two-term cohomology satisfying $X^n = 0$ for all $n < u$ ($u \in \mathbb{Z}$). For every integer $r \ge \max(1, \max(0, -u) + 1)$ satisfying $r(p + 1) \ge 2$ and all $\xi \in H^{-1}(X)$, $\eta \in H^0(X)$, if $(\xi, \eta)$ admits a defining Massey chain on $X$, then $\eta = 0$ in $H^0(X)$.
+\end{theorem}
+
+\begin{proof}
+Let $(z, \alpha, \beta)$ be a defining chain for $(\xi, \eta)$ on $X$. Because $r \ge 1$, $q - 1 \ge 1$, and $p + 1 \ge 1$, one has $r(q - 1)(p + 1) \ge r \ge \max(0, -u) + 1 > -u$, so
+\[
+m_{K_r - 1} = -r(q - 1)(p + 1) - 1 < u - 1 < u.
+\]
+Hence $X^{m_{K_r - 1}} = 0$, which forces $\alpha_{K_r - 1} = 0$ and therefore $d_X(\beta_0) = y \cdot 0 = 0$. Now apply the induction of Lemma 3.1(2) directly to $(\beta_j)_{j < J_r}$: at $j = 0$, $\beta_0 \in Z^{n_{r,0}}(X) = B^{n_{r,0}}(X)$ (since $n_{r,0} \le -2$), so $\beta_0 = d_X(t_0)$; if $\beta_j = d_X(t_j) + y \cdot s_j$ and $j + 1 < J_r$, then $d_X(\beta_{j+1}) = y \cdot d_X(t_j) + y^2 \cdot s_j = d_X((-1)^q y \cdot t_j)$, so $\beta_{j+1} - (-1)^q y \cdot t_j \in Z^{n_{r,j+1}}(X) = B^{n_{r,j+1}}(X)$ (since $n_{r,j+1} \le -2$). At $j = J_r - 1$, writing $\beta_{J_r - 1} = d_X(t) + y \cdot s$ gives $y \cdot \beta_{J_r - 1} = d_X((-1)^q y \cdot t) \in B^0(X)$ by $y^2 = 0$, so $\eta = [y \cdot \beta_{J_r - 1}] = 0$.
+\end{proof}
+
+\subsection{The shared-ladder counterexample module and main disproof}
+
+Now fix integers $p \ge 1$ and $q \ge 2$ and a commutative ring $S$, and set $t = p + 1 \ge 2$ and $s = q - 1 \ge 1$. Rather than taking an infinite direct sum of separate staircase modules indexed by $r \ge 1$ (which would produce unbounded degreewise ranks), all positive-degree $y$-climbs are grafted onto a \emph{single} negative $x$-spine and folded into a \emph{single} shared $(r, j)$-tree so that every cohomological degree carries at most $3$ basis vectors (and at most $2$ whenever $q \ge 3$).
+
+Explicitly, define a $\mathbb{Z}$-graded basis family $\mathcal{B}_{p,q} = \bigsqcup_{n \in \mathbb{Z}} \mathcal{B}_{p,q}^n$ (\leandecl{LadderBasis}{2449}) with the following six kinds of homogeneous basis elements, where $\ell(0) = p$ and $\ell(r) = p + 1$ for every $r \ge 1$:
+
+\begin{itemize}
+\item $e_0$ in degree $0$, and $e_{-1}$ in degree $-1$;
+\item for each integer $k \ge 0$, $p_k$ in degree $-(k + 1) t$ and $a_k$ in degree $-(k + 1) t - 1$;
+\item for each pair of integers $r \ge 0$ and $0 \le j < \ell(r)$, $q_{r,j}$ in degree $-((r + 1) s t) + (j + 1) s$ and $b_{r,j}$ in degree $-((r + 1) s t) + (j + 1) s - 1$.
+\end{itemize}
+
+Define $M_{p,q}^n$ as the free $S$-module $S^{\mathcal{B}_{p,q}^n}$ of functions $\mathcal{B}_{p,q}^n \to S$ (which is finitely generated because $\mathcal{B}_{p,q}^n$ is finite of cardinality at most $3$, shown below). On the standard basis vectors (identified with their indicator functions, since $\mathcal{B}_{p,q}^n$ is finite), define the differential $d : M_{p,q}^n \to M_{p,q}^{n+1}$ and the actions of $x \in A_{p,q}^{-p}$ and $y \in A_{p,q}^q$ (\leandecl{ladderDGMod}{3018}) by:
+
+\begin{equation}\label{eq:15}
+d(a_k) = p_k \;\; (k \ge 0), \qquad d(b_{r,j}) = q_{r,j} \;\; (r \ge 0,\; 0 \le j < \ell(r)),
+\end{equation}
+
+\begin{equation}\label{eq:16}
+x \cdot e_{-1} = p_0, \qquad x \cdot a_k = p_{k+1} \;\; (k \ge 0),
+\end{equation}
+
+\begin{equation}\label{eq:17}
+y \cdot a_{(r+1) s - 1} = q_{r,0} \;\; (r \ge 0), \qquad y \cdot b_{r,j} = q_{r, j+1} \;\; (r \ge 0,\; j + 1 < \ell(r)),
+\end{equation}
+
+\begin{equation}\label{eq:18}
+y \cdot b_{r+1, p} = q_{r,0} \;\; (r \ge 0), \qquad y \cdot b_{0, p-1} = e_0,
+\end{equation}
+
+with $d$, $x \cdot -$, and $y \cdot -$ sending all remaining basis vectors to $0$ (in particular $d(e_0) = d(e_{-1}) = d(p_k) = d(q_{r,j}) = 0$, $x \cdot e_0 = x \cdot p_k = x \cdot q_{r,j} = x \cdot b_{r,j} = 0$, and $y \cdot e_0 = y \cdot e_{-1} = y \cdot p_k = y \cdot q_{r,j} = 0$, as well as $y \cdot a_k = 0$ when $s \nmid (k + 1)$), and with $1 \in A_{p,q}^0$ acting as the identity. (Dually, viewing $v \in M_{p,q}^n$ as a function on $\mathcal{B}_{p,q}^n$, $(d v)(p_k) = v(a_k)$, $(d v)(q_{r,j}) = v(b_{r,j})$, $(y \cdot v)(e_0) = v(b_{0, p-1})$, $(y \cdot v)(q_{r,0}) = v(a_{(r+1) s - 1}) + v(b_{r+1, p})$, and $(y \cdot v)(q_{r, j+1}) = v(b_{r,j})$; the two descriptions agree verbatim once $\mathcal{B}_{p,q}^n$ is shown finite.)
+
+Every assignment in \eqref{eq:15}--\eqref{eq:18} is homogeneous of the exact required degree:
+\begin{itemize}
+\item $\deg(a_k) + 1 = -(k + 1) t = \deg(p_k)$ and $\deg(b_{r,j}) + 1 = \deg(q_{r,j})$;
+\item $-p + (-1) = -t = \deg(p_0)$ and $-p + (-(k + 1) t - 1) = -(k + 2) t = \deg(p_{k+1})$;
+\item $q + (-((r + 1) s) t - 1) = -((r + 1) s t) + s = \deg(q_{r,0})$ (since $(r + 1) s \ge 1$ and $q - 1 = s$);
+\item $q + \deg(b_{r,j}) = -((r + 1) s t) + (j + 1) s + (q - 1) = -((r + 1) s t) + (j + 2) s = \deg(q_{r, j+1})$;
+\item $q + \deg(b_{r+1, p}) = -((r + 2) s t) + (p + 1) s + s = -((r + 1) s t) + s = \deg(q_{r,0})$ (the \emph{ladder-sharing} identity, using $(p + 1) s = s t$, valid because $p < p + 1 = \ell(r + 1)$);
+\item $q + \deg(b_{0, p-1}) = -s t + p s + s = -s(p + 1) + s(p + 1) = 0 = \deg(e_0)$ (valid because $p - 1 < p = \ell(0)$ for $p \ge 1$).
+\end{itemize}
+
+\begin{proposition}[{Structure, minimal rank, cohomology, and universal Massey nontriviality of $M_{p,q}$; \leandecl{ladderDGMod\string_\allowbreak properties}{3999}}]
+Let $S$ be a commutative ring and let $p \ge 1$, $q \ge 2$.
+\begin{enumerate}
+\item The data \eqref{eq:15}--\eqref{eq:18} make $M_{p,q}$ a left differential graded $A_{p,q}$-module with $M_{p,q}^n = 0$ for all $n > 0$.
+\item Every homogeneous component $M_{p,q}^n$ is a finitely generated free $S$-module of rank at most $3$ when $q = 2$ and at most $2$ when $q \ge 3$ (hence always of degreewise rank at most $3$).
+\item One has $H^0(M_{p,q}) \cong_S S$ (generated by $[e_0]$), $H^{-1}(M_{p,q}) \cong_S S$ (generated by $[e_{-1}]$), and $H^n(M_{p,q}) = 0$ for every $n \in \mathbb{Z} \setminus \{-1, 0\}$; in particular $M_{p,q}$ has two-term (hence bounded) cohomology, and $[e_0] \neq 0$ whenever $S$ is nontrivial.
+\item For every integer $r \ge 1$, $\mathrm{MasseyRel}_{p,q,r}(M_{p,q}, [e_{-1}], [e_0])$ holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Partition $\mathcal{B}_{p,q}$ into the \emph{primitive} subset $\mathcal{P} = \{e_{-1}\} \sqcup \{a_k : k \ge 0\} \sqcup \{b_{r,j}\}$ and the \emph{target} subset $\mathcal{T} = \{e_0\} \sqcup \{p_k : k \ge 0\} \sqcup \{q_{r,j}\}$. Every output of $d$, $x \cdot -$, and $y \cdot -$ lies in the $S$-span of $\mathcal{T}$, while $d$, $x \cdot -$, and $y \cdot -$ vanish identically on the $S$-span of $\mathcal{T}$. Consequently, all pairwise compositions $d^2$, $d \circ (x \cdot -)$, $(x \cdot -) \circ d$, $d \circ (y \cdot -)$, $(y \cdot -) \circ d$, $x^2$, $x y$, $y x$, and $y^2$ are identically zero on $M_{p,q}$. Since $d_{A_{p,q}} = 0$ and~\eqref{eq:9} holds, unitality, associativity $(a b) \cdot v = a \cdot (b \cdot v)$, and the graded Leibniz rule~\eqref{eq:2} all reduce immediately to $0 = 0$ (and the trivial identity for $a \in A_{p,q}^0$).
+
+Next verify the cardinality bound $|\mathcal{B}_{p,q}^n| \le 3$ (and $\le 2$ for $q \ge 3$). Within each of the six constructor kinds $\{e_0, e_{-1}, p_k, a_k, q_{r,j}, b_{r,j}\}$, the degree uniquely determines the parameters: for $p_k$ and $a_k$ this is clear from $t = p + 1 \ge 2$; for $q_{r,j}$ (and hence $b_{r,j}$, shifting by $+1$), dividing $-((r + 1) s t) + (j + 1) s$ by $s \ge 1$ gives $-(r + 1) t + (j + 1)$, and since $0 \le j \le t - 1$, if $r_1 < r_2$ then $(r_2 - r_1) t \ge t > j_2 - j_1$, so $(r, j)$ is unique. Thus the constructor tag injects $\mathcal{B}_{p,q}^n$ into $\{0, 1, 2, 3, 4, 5\}$ (labeled in the order $e_0, e_{-1}, p_k, a_k, q_{r,j}, b_{r,j}$). Note the degree ranges and congruences:
+\begin{itemize}
+\item tag $0$ occurs only at $n = 0$; tag $1$ occurs only at $n = -1$;
+\item tag $2$ satisfies $n \le -2$ and $n \equiv 0 \pmod{t}$; tag $3$ satisfies $n \le -3$ and $n \equiv -1 \pmod{t}$;
+\item tag $4$ satisfies $n \le -s$ and $n \equiv 0 \pmod{s}$ (for $r = 0$, $j + 1 \le p = t - 1$, so $-(t) s + (j + 1) s \le -s$; for $r \ge 1$, $(r + 1) t \ge 2 t$ and $j + 1 \le t$, so $n \le -t s \le -s$);
+\item tag $5$ satisfies $n \le -s - 1$ and $n \equiv -1 \pmod{s}$.
+\end{itemize}
+
+In particular $\mathcal{B}_{p,q}^n = \emptyset$ for all $n > 0$ (proving $M_{p,q}^n = 0$ for $n > 0$), $\mathcal{B}_{p,q}^0 = \{e_0\}$ (cardinality $1$), and for $n = -1$, only tags $1$ and $4$ can appear when $q = 2$ ($s = 1$, cardinality $\le 2$) and only tag $1$ when $q \ge 3$ ($s \ge 2$, cardinality $1$). For $n \le -2$, tags $0$ and $1$ are absent, and tags $2$ and $3$ are mutually exclusive because $t \ge 2$ cannot divide $1$. Hence for $q = 2$ at most one of $\{2, 3\}$ plus $\{4, 5\}$ appears, giving $|\mathcal{B}_{p,q}^n| \le 3$; for $q \ge 3$, $s = q - 1 \ge 2$ also cannot divide $1$, so tags $4$ and $5$ are mutually exclusive and $|\mathcal{B}_{p,q}^n| \le 2$. This proves parts 1 and 2 (summarized in Table~\ref{tab:ranks}).
+
+\begin{table}[htbp]
+\centering
+\caption{Degreewise basis overlap and exact maximum $S$-rank of the shared-ladder module $M_{p,q}$.}
+\label{tab:ranks}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llclc@{}}
+\toprule
+Degree $n$ & Allowed basis kinds ($q = 2$) & Max rk & Allowed basis kinds ($q \ge 3$) & Max rk \\
+\midrule
+$n > 0$ & $\emptyset$ & $0$ & $\emptyset$ & $0$ \\
+$n = 0$ & $\{e_0\}$ & $1$ & $\{e_0\}$ & $1$ \\
+$n = -1$ & $\{e_{-1}, q_{0, p-1}\}$ & $2$ & $\{e_{-1}\}$ & $1$ \\
+$n \le -2$ & $(\{p_k\} \text{ or } \{a_k\}) \cup \{q_{r,j}, b_{r',j'}\}$ & $3$ & $(\{p_k\} \text{ or } \{a_k\}) \cup (\{q_{r,j}\} \text{ or } \{b_{r,j}\})$ & $2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For part 3, because $d$ is a bijection from $\{a_k : k \ge 0\} \sqcup \{b_{r,j}\}$ onto $\{p_k : k \ge 0\} \sqcup \{q_{r,j}\}$ carrying each basis vector of degree $n - 1$ to its partner in degree $n$ while vanishing on $\{e_0, e_{-1}\} \sqcup \{p_k\} \sqcup \{q_{r,j}\}$, the complex $(M_{p,q}, d)$ splits as a direct sum of the single-term complexes $S \cdot e_0$ (degree $0$) and $S \cdot e_{-1}$ (degree $-1$) and the acyclic two-term complexes $S \cdot a_k \xrightarrow{\sim} S \cdot p_k$ and $S \cdot b_{r,j} \xrightarrow{\sim} S \cdot q_{r,j}$. Concretely:
+\begin{itemize}
+\item for $n \notin \{-1, 0\}$, a cochain $v \in M_{p,q}^n$ satisfies $d v = 0$ if and only if its coefficients on $a_k$ and $b_{r,j}$ vanish (since $(d v)(p_k) = v(a_k)$ and $(d v)(q_{r,j}) = v(b_{r,j})$), leaving only coefficients on $p_k$ and $q_{r,j}$, which equals $d w$ for the degree-$(n - 1)$ cochain $w$ placing $v(p_k)$ on $a_k$ and $v(q_{r,j})$ on $b_{r,j}$; hence $H^n(M_{p,q}) = 0$;
+\item at $n = 0$, $\mathcal{B}_{p,q}^0 = \{e_0\}$ with $d(e_0) = 0$, while no target of $d^{-1}$ is $e_0$, so $Z^0(M_{p,q}) = S \cdot e_0$, $B^0(M_{p,q}) = 0$, and $H^0(M_{p,q}) \cong_S S$ via $[s e_0] \mapsto s$;
+\item at $n = -1$, $Z^{-1}(M_{p,q})$ is spanned by $e_{-1}$ (together with $q_{0, p-1}$ when $q = 2$, since no $a_k$ or $b_{r,j}$ has degree $-1$), while $B^{-1}(M_{p,q})$ is $S \cdot q_{0, p-1}$ when $q = 2$ (the image of $b_{0, p-1}$) and $0$ when $q \ge 3$, so coordinate evaluation at $e_{-1}$ induces $H^{-1}(M_{p,q}) \cong_S S$ sending $[e_{-1}]$ to $1_S$.
+\end{itemize}
+
+For part 4, fix any integer $r \ge 1$ (so $K_r = r s \ge 1$ and $J_r = r t - 1 \ge 1$). Define $z = e_{-1} \in Z^{-1}(M_{p,q})$, $\alpha_k = a_k \in M_{p,q}^{m_k}$ for $0 \le k < r s$, and for each $0 \le j < r t - 1$, apply Euclidean division by $t = p + 1$ to write
+
+\[
+u(j) = r - 1 - \lfloor j / (p + 1) \rfloor, \qquad v(j) = j \bmod (p + 1), \qquad \beta_j = b_{u(j), v(j)}.
+\]
+
+Check validity and degree: from $0 \le j < r(p + 1) - 1$ one has $0 \le \lfloor j / (p + 1) \rfloor \le r - 1$, so $0 \le u(j) \le r - 1$. Always $v(j) < p + 1$; if $u(j) = 0$, then $\lfloor j / (p + 1) \rfloor = r - 1$, so $(r - 1)(p + 1) + v(j) = j \le r(p + 1) - 2$, forcing $v(j) \le p - 1 < p = \ell(0)$. Thus $0 \le v(j) < \ell(u(j))$ for every $0 \le j < r t - 1$, and
+\[
+\deg(\beta_j) = -\bigl(r - \lfloor j / t \rfloor\bigr) s t + (v(j) + 1) s - 1 = -r s t + \bigl(t \lfloor j / t \rfloor + v(j) + 1\bigr) s - 1 = -r s t + (j + 1) s - 1 = n_{r,j}.
+\]
+Now verify all equations of \eqref{eq:13}--\eqref{eq:14} from \eqref{eq:15}--\eqref{eq:18}:
+\begin{itemize}
+\item $d(\alpha_0) = d(a_0) = p_0 = x \cdot e_{-1} = x \cdot z$, and $d(\alpha_{k+1}) = d(a_{k+1}) = p_{k+1} = x \cdot a_k = x \cdot \alpha_k$;
+\item at $j = 0$, $u(0) = r - 1$ and $v(0) = 0$, so $d(\beta_0) = d(b_{r-1, 0}) = q_{r-1, 0} = y \cdot a_{r s - 1} = y \cdot \alpha_{K_r - 1}$;
+\item for $0 \le j < r t - 2$, either $v(j) < p$, in which case $u(j + 1) = u(j)$ and $v(j + 1) = v(j) + 1$, giving $d(\beta_{j+1}) = q_{u(j), v(j) + 1} = y \cdot b_{u(j), v(j)} = y \cdot \beta_j$; or $v(j) = p$, in which case $j + 1 = (\lfloor j / t \rfloor + 1) t < r t - 1$, forcing $\lfloor j / t \rfloor + 1 \le r - 1$, $u(j) = u(j + 1) + 1$, and $v(j + 1) = 0$, so the ladder-sharing rule (18) gives $d(\beta_{j+1}) = q_{u(j + 1), 0} = y \cdot b_{u(j + 1) + 1, p} = y \cdot b_{u(j), p} = y \cdot \beta_j$;
+\item at the top index $j = r t - 2 = (r - 1)(p + 1) + (p - 1)$, one has $u(r t - 2) = 0$ and $v(r t - 2) = p - 1$, so $y \cdot \beta_{J_r - 1} = y \cdot b_{0, p-1} = e_0$, which is a cocycle representing $[e_0] \in H^0(M_{p,q})$.
+\end{itemize}
+
+Hence $(e_{-1}, \alpha, \beta)$ is a defining Massey chain witnessing $\mathrm{MasseyRel}_{p,q,r}(M_{p,q}, [e_{-1}], [e_0])$ simultaneously for every $r \ge 1$.
+\end{proof}
+
+\begin{theorem}[{No bounded-below derived model for $p \ge 1$ and $q \ge 2$; \leandecl{no\string_\allowbreak bounded\allowbreak Below\string_\allowbreak derived\allowbreak Model\string_\allowbreak of\string_\allowbreak neg\string_\allowbreak and\string_\allowbreak ge\string_\allowbreak two}{4066}}]
+For every nontrivial commutative ring $S$ and all integers $p \ge 1$ and $q \ge 2$, there exists no bounded-below left differential graded $A_{p,q}$-module $N$ satisfying $M_{p,q} \simeq_{\mathrm{D}(A_{p,q})} N$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that $N$ is a left differential graded $A_{p,q}$-module with $N^n = 0$ for all $n < u$ and $M_{p,q} \simeq_{\mathrm{D}(A_{p,q})} N$. Set $r = \max(1, \max(0, -u) + 1) \ge 1$. Consider the property $\mathcal{Q}_r(X)$ of a left differential graded $A_{p,q}$-module $X$ asserting that $X$ has two-term cohomology and that there exist $\xi \in H^{-1}(X)$ and $\eta \in H^0(X)$ with $\eta \neq 0$ and $\mathrm{MasseyRel}_{p,q,r}(X, \xi, \eta)$. If $\varphi : X \to Y$ is any quasi-isomorphism, then $\mathcal{Q}_r(X)$ holds if and only if $\mathcal{Q}_r(Y)$ holds: bijectivity of $H^n(\varphi)$ transfers two-term cohomology and nonvanishing of $\eta$ in both directions, and Theorem 3.2 transfers $\mathrm{MasseyRel}_{p,q,r}$ in both directions (lifting classes from $Y$ to $X$ via surjectivity of $H^{-1}(\varphi)$ and $H^0(\varphi)$). Induction on the equivalence closure defining $M_{p,q} \simeq_{\mathrm{D}(A_{p,q})} N$ therefore yields $\mathcal{Q}_r(M_{p,q}) \;\Longleftrightarrow\; \mathcal{Q}_r(N)$. By Proposition~3.4(3)--(4) (and $1_S \neq 0_S$ in $S$), $\mathcal{Q}_r(M_{p,q})$ holds with $\xi = [e_{-1}]$ and $\eta = [e_0] \neq 0$. Hence $\mathcal{Q}_r(N)$ holds for some $\xi_N \in H^{-1}(N)$ and $\eta_N \in H^0(N) \setminus \{0\}$. Applying Theorem 3.3 to $N$ gives $\eta_N = 0$, a contradiction.
+\end{proof}
+
+\begin{corollary}[{Universal counterexample over every regular local ring; \leandecl{regular\allowbreak Local\string_\allowbreak disproof\string_\allowbreak every\string_\allowbreak ring}{4131}}]
+For every commutative regular local Noetherian ring $S$, the pair $(A_{2,2}, M_{2,2})$ consists of a bounded, connected, degreewise finite-free (total $S$-rank $3$), strictly graded-commutative and strictly commutative differential graded $S$-algebra $A_{2,2}$ supported in $[-2, 2]$ and a bounded-above, degreewise finite-free (degreewise $S$-rank at most $3$) left differential graded $A_{2,2}$-module $M_{2,2}$ with bounded cohomology such that no bounded left differential graded $A_{2,2}$-module $N$ satisfies $M_{2,2} \simeq_{\mathrm{D}(A_{2,2})} N$.
+\end{corollary}
+
+\begin{proof}
+Every regular local ring is nontrivial. Specialize Proposition 3.4 and Theorem 3.5 to $p = 2$, $q = 2$, noting that every bounded module is bounded below.
+\end{proof}
+
+\begin{corollary}[{Disproof of the bounded derived model assertion; \leandecl{not\string_\allowbreak bounded\string_\allowbreak derived\string_\allowbreak model}{4154}}]
+It is not the case that for every commutative regular local Noetherian ring $S$, every bounded degreewise $S$-free graded-commutative cohomological differential graded $S$-algebra $A$, and every bounded-above left differential graded $A$-module $M$ with bounded cohomology, there exists a bounded left differential graded $A$-module $N$ with $M \simeq_{\mathrm{D}(A)} N$.
+\end{corollary}
+
+\begin{proof}
+Apply Corollary 3.6 to the field $S = \mathbb{Q}$ (which is commutative regular local Noetherian of Krull dimension $0$).
+\end{proof}
+
+\begin{corollary}[{Disproof of the bounded degreewise $S$-free derived model assertion; \leandecl{not\string_\allowbreak bounded\string_\allowbreak free\string_\allowbreak derived\string_\allowbreak model}{4171}}]
+It is not the case that for every commutative regular local Noetherian ring $S$, every bounded degreewise $S$-free graded-commutative cohomological differential graded $S$-algebra $A$, and every bounded-above degreewise $S$-free left differential graded $A$-module $M$ with bounded cohomology, there exists a bounded degreewise $S$-free left differential graded $A$-module $N$ with $M \simeq_{\mathrm{D}(A)} N$.
+\end{corollary}
+
+\begin{proof}
+Since $M_{2,2}$ over $S = \mathbb{Q}$ is already degreewise $S$-free, dropping degreewise $S$-freeness of $N$ reduces immediately to Corollary 3.6.
+\end{proof}
+
+\section{Canonical Truncations for Positive Support Bounded by Zero or One}
+
+\subsection{Differential graded submodules and sharp truncation for $q = 0$}
+
+Let $S$ be any commutative ring and let $A$ be any cohomological differential graded $S$-algebra (no commutativity, connectivity, freeness, boundedness, or vanishing-differential assumption is imposed). A \emph{differential graded submodule} $L \subseteq M$ of a left differential graded $A$-module $M$ is a family of $S$-submodules $L^n \subseteq M^n$ ($n \in \mathbb{Z}$) such that $d_M^n(L^n) \subseteq L^{n+1}$ and $A^i \cdot L^j \subseteq L^{i+j}$ for all $i, j \in \mathbb{Z}$. Both $L$ and the degreewise quotient $M / L$ ($n \mapsto M^n / L^n$) inherit left differential graded $A$-module structures making the inclusion $\iota : L \hookrightarrow M$ and projection $\pi : M \twoheadrightarrow M / L$ strict morphisms. The standard long exact cohomology sequence gives two elementary criteria:
+\begin{itemize}
+\item $\pi : M \twoheadrightarrow M / L$ is a quasi-isomorphism whenever $L$ is acyclic ($Z^n(L) = B^n(L)$ for all $n \in \mathbb{Z}$): if $m \in M^n$ satisfies $d_M^n(m) \in L^{n+1}$, then $d_M^{n+1}(d_M^n(m)) = 0$, so $d_M^n(m) = d_M^n(\ell)$ for some $\ell \in L^n$, giving $m - \ell \in Z^n(M)$ with $\pi^n(m - \ell) = \pi^n(m)$ (surjectivity of $H^n(\pi)$); if $z \in Z^n(M)$ satisfies $z = d_M^{n-1}(w) + \ell$ with $w \in M^{n-1}$ and $\ell \in L^n$, then $d_M^n(\ell) = d_M^n(z) - d_M^n(d_M^{n-1}(w)) = 0$, so $\ell = d_M^{n-1}(\ell_0)$ with $\ell_0 \in L^{n-1}$ and $z = d_M^{n-1}(w + \ell_0) \in B^n(M)$ (injectivity of $H^n(\pi)$).
+\item $\iota : L \hookrightarrow M$ is a quasi-isomorphism whenever for every $n \in \mathbb{Z}$, $Z^n(L) \cap B^n(M) \subseteq B^n(L)$ and every $z \in Z^n(M)$ is congruent modulo $B^n(M)$ to some element of $Z^n(L)$.
+\end{itemize}
+
+\begin{theorem}[{Sharp canonical truncation in $[a, b]$ when $A^{>0} = 0$; \leandecl{bounded\string_\allowbreak derived\allowbreak Model\string_\allowbreak of\string_\allowbreak nonpos}{4850}}]
+Let $S$ be a commutative ring, let $A$ be a cohomological differential graded $S$-algebra satisfying $A^i = 0$ for all $i > 0$, and let $M$ be a left differential graded $A$-module satisfying $H^n(M) = 0$ whenever $n < a$ or $n > b$ ($a, b \in \mathbb{Z}$). Then there exists a left differential graded $A$-module $N$ supported in $[a, b]$ (hence bounded) with $M \simeq_{\mathrm{D}(A)} N$.
+\end{theorem}
+
+\begin{proof}
+Define the upper truncation submodule $U = \tau_{\le b} M \subseteq M$ by $U^n = M^n$ for $n < b$, $U^b = Z^b(M)$, and $U^n = 0$ for $n > b$. Closure under $d_M$ holds because $d_M^{b-1}(M^{b-1}) \subseteq Z^b(M)$ and $d_M^b(Z^b(M)) = 0$. For $x \in A^i$ and $m \in U^j$, if $i > 0$ then $x = 0$; if $i + j < b$ then $x \cdot m \in M^{i+j} = U^{i+j}$; if $i + j = b$ and $i \le 0$, then either $i < 0$ (forcing $j > b$, so $m = 0$) or $i = 0$ and $j = b$, where $m \in Z^b(M)$ and $d_A^0(x) \in A^1 = 0$, so (2) gives $d_M^b(x \cdot m) = d_A^0(x) \cdot m + x \cdot d_M^b(m) = 0$, placing $x \cdot m \in Z^b(M) = U^b$; if $i + j > b$ and $i \le 0$, then $j > b$, so $m = 0$. The inclusion $\iota : U \hookrightarrow M$ is a quasi-isomorphism: for $n \le b$, any $w \in M^{n-1}$ lies in $U^{n-1}$ (since $n - 1 < b$), so $Z^n(U) \cap B^n(M) = B^n(U)$ and $Z^n(U) = Z^n(M)$; for $n > b$, $U^n = 0$ and $Z^n(M) = B^n(M)$ because $H^n(M) = 0$.
+
+In particular, $H^n(U) \cong_S H^n(M) = 0$ for all $n < a$. Now define the lower kernel submodule $K \subseteq U$ by $K^n = U^n$ for $n < a$, $K^a = B^a(U)$, and $K^n = 0$ for $n > a$. Closure under $d_U$ holds because $d_U^{a-1}(U^{a-1}) = B^a(U) = K^a$ and $d_U^a(B^a(U)) = 0$. For $x \in A^i$ ($i \le 0$) and $m \in K^j$, the only nontrivial case is $i + j = a$, which forces either $i < 0$ (so $j > a$ and $m = 0$) or $i = 0$ and $j = a$: writing $m = d_U^{a-1}(w)$ with $w \in U^{a-1}$ and using $d_A^0(x) \in A^1 = 0$, equation~\eqref{eq:2} yields $x \cdot d_U^{a-1}(w) = d_U^{a-1}(x \cdot w) \in B^a(U) = K^a$. Furthermore $K$ is acyclic: for $n < a$, $Z^n(K) = Z^n(U) = B^n(U) = B^n(K)$ because $H^n(U) = 0$; for $n = a$, $Z^a(K) = B^a(U) = d_U^{a-1}(K^{a-1}) = B^a(K)$; for $n > a$, $K^n = 0$. Thus $\pi : U \twoheadrightarrow N = U / K$ is a quasi-isomorphism, $N$ is supported in $[a, b]$ (since $K^n = U^n$ for $n < a$ and $U^n = 0$ for $n > b$), and the span $M \xleftarrow{\iota} U \xrightarrow{\pi} N$ shows $M \simeq_{\mathrm{D}(A)} N$.
+\end{proof}
+
+\subsection{Unified degree-one truncation in $[a - 1, D]$ and $[a - 1, b + 2]$ when $A^{\ge 2} = 0$}
+
+Now weaken $A^{>0} = 0$ to $A^i = 0$ for all $i \ge 2$, allowing an arbitrary degree-$1$ component $A^1$ and arbitrary nonzero differentials $d_A^0 : A^0 \to A^1$ and $d_A^i : A^i \to A^{i+1}$ for $i < 0$, with no commutativity or connectivity hypotheses. Notice two automatic identities for all $y, y_1, y_2 \in A^1$ and $m \in M^k$:
+\begin{enumerate}
+\item $d_A^1(y) \in A^2 = 0$, so the graded Leibniz rule~\eqref{eq:2} with $\varepsilon(1) = -1$ gives $d_M^{1+k}(y \cdot m) = -y \cdot d_M^k(m)$;
+\item $y_1 y_2 \in A^2 = 0$, so $y_1 \cdot (y_2 \cdot m) = (y_1 y_2) \cdot m = 0$.
+\end{enumerate}
+
+For any $c \in \mathbb{Z}$, write $A^1 \cdot M^c \subseteq M^{c+1}$ for the $S$-submodule generated by $\{y \cdot w : y \in A^1,\; w \in M^c\}$.
+
+\begin{lemma}[{Unified degree-one truncation submodule}]
+Let $A$ be a cohomological differential graded $S$-algebra with $A^i = 0$ for all $i \ge 2$, let $M$ be a left differential graded $A$-module, and let $c \in \mathbb{Z}$ be an integer satisfying the single-degree vanishing condition $H^{c+1}(M) = 0$. Define $U_c(M)^n \subseteq M^n$ by
+\begin{equation}\label{eq:19}
+U_c(M)^n = \begin{cases} M^n & \text{if } n \le c, \\ Z^{c+1}(M) + A^1 \cdot M^c & \text{if } n = c + 1, \\ d_M^{c+1}(A^1 \cdot M^c) & \text{if } n = c + 2, \\ 0 & \text{if } n \ge c + 3. \end{cases}
+\end{equation}
+Then $U_c(M)$ is a differential graded submodule of $M$.
+\end{lemma}
+
+\begin{proof}
+First note that for any $y \in A^1$ and $z \in Z^{c+1}(M)$, because $H^{c+1}(M) = 0$, one has $z = d_M^c(w)$ for some $w \in M^c$, and hence by identity 1 above,
+
+\[
+y \cdot z = y \cdot d_M^c(w) = d_M^{c+1}(-y \cdot w) \in d_M^{c+1}(A^1 \cdot M^c) = U_c(M)^{c+2}.
+\]
+
+\emph{Closure under $d_M$.} For $n + 1 \le c$, $U_c(M)^{n+1} = M^{n+1}$. For $n + 1 = c + 1$, $d_M^c(M^c) \subseteq Z^{c+1}(M) \subseteq U_c(M)^{c+1}$. For $n + 1 = c + 2$ (so $n = c + 1$), writing $m = z + v$ with $z \in Z^{c+1}(M)$ and $v \in A^1 \cdot M^c$ gives $d_M^{c+1}(m) = d_M^{c+1}(v) \in d_M^{c+1}(A^1 \cdot M^c) = U_c(M)^{c+2}$. For $n + 1 \ge c + 3$, either $n = c + 2$ (where $d_M^{c+2}(d_M^{c+1}(v)) = 0$) or $n \ge c + 3$ (where $U_c(M)^n = 0$).
+
+\emph{Closure under the graded $A$-action.} Let $x \in A^i$ and $m \in U_c(M)^j$. If $i \ge 2$, then $x = 0$; assume $i \le 1$. If $i + j \le c$, then $x \cdot m \in M^{i+j} = U_c(M)^{i+j}$. Consider the remaining three ranges of $i + j$:
+
+\begin{itemize}
+\item \emph{Case 1: $i + j = c + 1$.}
+  \begin{itemize}
+  \item If $i = 1$, then $j = c$ and $x \cdot m \in A^1 \cdot M^c \subseteq U_c(M)^{c+1}$.
+  \item If $i = 0$, then $j = c + 1$; write $m = z + v$ with $z \in Z^{c+1}(M)$ and $v \in A^1 \cdot M^c$. For $z$, $d_A^0(x) \in A^1$, so the relation $y \cdot z \in d_M^{c+1}(A^1 \cdot M^c)$ above provides $u \in A^1 \cdot M^c$ with $d_M^{c+1}(u) = d_A^0(x) \cdot z$; by~\eqref{eq:2}, $d_M^{c+1}(x \cdot z - u) = d_A^0(x) \cdot z + x \cdot 0 - d_M^{c+1}(u) = 0$, whence $x \cdot z = (x \cdot z - u) + u \in Z^{c+1}(M) + A^1 \cdot M^c$. For a generator $y \cdot w$ of $v$ ($y \in A^1$, $w \in M^c$), $x y \in A^1$ and $x \cdot (y \cdot w) = (x y) \cdot w \in A^1 \cdot M^c$; extending by $S$-linearity gives $x \cdot v \in A^1 \cdot M^c$.
+  \item If $i = -1$, then $j = c + 2$, so $m = d_M^{c+1}(v)$ with $v \in A^1 \cdot M^c$. By $S$-linearity, assume $v = y \cdot w$ ($y \in A^1$, $w \in M^c$). By~\eqref{eq:2} with $\varepsilon(-1) = -1$, $d_M^{c+1}(x \cdot v) = d_A^{-1}(x) \cdot v - x \cdot d_M^{c+1}(v)$, so $x \cdot d_M^{c+1}(v) = (d_A^{-1}(x) y) \cdot w - d_M^{c+1}(x \cdot v)$. Here $d_A^{-1}(x) \in A^0$, so $d_A^{-1}(x) y \in A^1$ and $(d_A^{-1}(x) y) \cdot w \in A^1 \cdot M^c$, while $d_M^{c+1}(x \cdot v) \in B^{c+1}(M) \subseteq Z^{c+1}(M)$. Hence $x \cdot m \in Z^{c+1}(M) + A^1 \cdot M^c$.
+  \item If $i \le -2$, then $j \ge c + 3$, so $m = 0$.
+  \end{itemize}
+\item \emph{Case 2: $i + j = c + 2$.}
+  \begin{itemize}
+  \item If $i = 1$, then $j = c + 1$; write $m = z + v$ with $z \in Z^{c+1}(M)$ and $v \in A^1 \cdot M^c$. Then $x \cdot z \in U_c(M)^{c+2}$ by the initial display above, and $x \cdot v = 0$ by identity 2 ($A^1 \cdot (A^1 \cdot M^c) = 0$).
+  \item If $i = 0$, then $j = c + 2$, so by $S$-linearity assume $m = d_M^{c+1}(y \cdot w)$ with $y \in A^1$, $w \in M^c$. By~\eqref{eq:2}, $d_M^{c+1}(x \cdot (y \cdot w)) = d_A^0(x) \cdot (y \cdot w) + x \cdot d_M^{c+1}(y \cdot w)$; since $d_A^0(x) \in A^1$, the first term vanishes by identity 2, leaving $x \cdot m = d_M^{c+1}((x y) \cdot w) \in d_M^{c+1}(A^1 \cdot M^c) = U_c(M)^{c+2}$ because $x y \in A^1$.
+  \item If $i \le -1$, then $j \ge c + 3$, so $m = 0$.
+  \end{itemize}
+\item \emph{Case 3: $i + j \ge c + 3$.} Since $i \le 1$, either $j \ge c + 3$ (so $m = 0$) or $i = 1$ and $j = c + 2$. In the latter case, assume by $S$-linearity that $m = d_M^{c+1}(y \cdot w)$ with $y \in A^1$, $w \in M^c$; identities 1 and 2 give $x \cdot d_M^{c+1}(y \cdot w) = -d_M^{c+2}(x \cdot (y \cdot w)) = -d_M^{c+2}(0) = 0 \in U_c(M)^{c+3}$.
+\end{itemize}
+
+Thus $U_c(M)$ is a differential graded submodule of $M$.
+\end{proof}
+
+\begin{theorem}[{One-step surjective truncation in $[a - 1, D]$ when $A^{\ge 2} = 0$; \leandecl{bounded\string_\allowbreak derived\allowbreak Model\string_\allowbreak of\string_\allowbreak le\string_\allowbreak one\string_\allowbreak bounded\allowbreak Above}{4902}}]
+Let $S$ be a commutative ring, let $A$ be a cohomological differential graded $S$-algebra satisfying $A^i = 0$ for all $i \ge 2$, and let $M$ be a left differential graded $A$-module with $M^n = 0$ for all $n > D$ and $H^n(M) = 0$ for all $n < a$ ($a, D \in \mathbb{Z}$). Then there exists a left differential graded $A$-module $N$ supported in $[a - 1, D]$ (hence bounded) together with a degreewise surjective quasi-isomorphism $\pi : M \twoheadrightarrow N$ (so $M \simeq_{\mathrm{D}(A)} N$).
+\end{theorem}
+
+\begin{proof}
+Apply Lemma 4.1 with $c = a - 2$: since $c + 1 = a - 1 < a$, $H^{c+1}(M) = 0$, so $K = U_{a-2}(M)$ is a differential graded submodule of $M$. Check that $K$ is acyclic:
+\begin{itemize}
+\item if $n \le a - 1$, then $n < a$, so any $x \in K^n$ with $d_M^n(x) = 0$ equals $d_M^{n-1}(w)$ for some $w \in M^{n-1} = K^{n-1}$ (because $n - 1 \le a - 2 = c$);
+\item if $n = a = c + 2$, every $x \in K^a = d_M^{a-1}(A^1 \cdot M^{a-2})$ has the form $d_M^{a-1}(v)$ with $v \in A^1 \cdot M^{a-2} \subseteq K^{a-1}$;
+\item if $n \ge a + 1 = c + 3$, $K^n = 0$.
+\end{itemize}
+
+Hence the quotient map $\pi : M \twoheadrightarrow N = M / K$ is a degreewise surjective quasi-isomorphism. For $n < a - 1$ (that is, $n \le a - 2 = c$), $K^n = M^n$ so $N^n = 0$; for $n > D$, $M^n = 0$ so $N^n = 0$. Thus $N$ is supported in $[a - 1, D]$.
+\end{proof}
+
+\begin{theorem}[{Two-step truncation in $[a - 1, b + 2]$ for arbitrary unbounded modules when $A^{\ge 2} = 0$; \leandecl{bounded\string_\allowbreak derived\allowbreak Model\string_\allowbreak of\string_\allowbreak le\string_\allowbreak one}{4930}}]
+Let $S$ be a commutative ring, let $A$ be a cohomological differential graded $S$-algebra satisfying $A^i = 0$ for all $i \ge 2$, and let $M$ be any (possibly two-sided-unbounded) left differential graded $A$-module with $H^n(M) = 0$ whenever $n < a$ or $n > b$ ($a, b \in \mathbb{Z}$). Then there exists a left differential graded $A$-module $N$ supported in $[a - 1, b + 2]$ (hence bounded) with $M \simeq_{\mathrm{D}(A)} N$.
+\end{theorem}
+
+\begin{proof}
+First apply Lemma 4.1 at $c = b$, using $H^{b+1}(M) = 0$, to obtain $L = U_b(M) \subseteq M$. Verify that the inclusion $\iota : L \hookrightarrow M$ is a quasi-isomorphism:
+\begin{itemize}
+\item \emph{Injectivity criterion $Z^n(L) \cap B^n(M) \subseteq B^n(L)$:} if $n \le b + 1$ and $z = d_M^{n-1}(w)$ with $w \in M^{n-1}$, then $n - 1 \le b$ so $w \in M^{n-1} = L^{n-1}$; if $n = b + 2$, every $z \in L^{b+2} = d_M^{b+1}(A^1 \cdot M^b)$ equals $d_M^{b+1}(v)$ for some $v \in A^1 \cdot M^b \subseteq L^{b+1}$; if $n \ge b + 3$, $L^n = 0$.
+\item \emph{Surjectivity criterion:} if $n \le b$, then $L^n = M^n$, so every $z \in Z^n(M)$ lies in $Z^n(L)$; if $n > b$, then $H^n(M) = 0$, so every $z \in Z^n(M)$ lies in $B^n(M)$ (congruent to $0 \in Z^n(L)$).
+\end{itemize}
+
+Now $L^n = 0$ for all $n > b + 2$, and $H^n(L) \cong_S H^n(M) = 0$ for all $n < a$. Applying Theorem 4.2 to $L$ with upper bound $D = b + 2$ yields a module $N = L / U_{a-2}(L)$ supported in $[a - 1, b + 2]$ and a surjective quasi-isomorphism $\pi : L \twoheadrightarrow N$. The two-step span $M \xleftarrow{\iota} L \xrightarrow{\pi} N$ establishes $M \simeq_{\mathrm{D}(A)} N$.
+\end{proof}
+
+\begin{remark}[{Underlying $S$-module structure at the lower boundary for $q = 1$}]
+When $S = K$ is a field, every $K$-vector space is automatically free, so the bounded models $N$ of Theorems 4.2 and 4.3 are automatically degreewise $K$-free (yielding Corollary 7.2 below). Over a commutative regular local Noetherian ring $S$ of positive Krull dimension $g \ge 1$, the lower boundary piece of $N = M / U_{a-2}(M)$ in Theorem 4.2 is $N^{a-1} = M^{a-1} / (B^{a-1}(M) + A^1 \cdot M^{a-2})$ and its adjacent piece is $N^a = M^a / d_M^{a-1}(A^1 \cdot M^{a-2})$; even after shifting the cutoff down to $a - g - 1$, where $M^{a-g-1} / B^{a-g-1}(M)$ is $S$-free by Section 5, quotienting further by $A^1 \cdot M^{a-g-2}$ and $d_M^{a-g-1}(A^1 \cdot M^{a-g-2})$ can introduce $S$-torsion unless $A$ is constrained (for example, $A^1 = 0$, handled in Theorem 5.5, or $A^{<0} = 0$ and $A^0 = S \cdot 1$, handled in Theorem 5.3).
+\end{remark}
+
+\section{Kaplansky, Auslander--Buchsbaum--Serre, and Bounded Free Derived Models}
+
+\subsection{Projective dimension and Auslander's transfinite filtration theorem}
+
+Let $S$ be a commutative ring. Define the inductive relation $\mathrm{pd}_S(M) \le g$ (\leandecl{HasProjDimLE}{4954}) for an $S$-module $M$ and an integer $g \ge 0$ by declaring that $\mathrm{pd}_S(M) \le 0$ if and only if $M$ is $S$-projective, and $\mathrm{pd}_S(M) \le g + 1$ if and only if there exists a short exact sequence $0 \to K \xrightarrow{i} P \xrightarrow{\pi} M \to 0$ of $S$-modules with $P$ projective and $\mathrm{pd}_S(K) \le g$. In particular, $\mathrm{pd}_S(M) \le g$ implies $\mathrm{pd}_S(M) \le g + 1$ (via $0 \to 0 \to P \xrightarrow{\mathrm{id}} P \to 0$ at the base), and $\mathrm{pd}_S(M) \le g$ is preserved under $S$-linear isomorphism. Write $\mathrm{gldim}(S) \le g$ (\leandecl{HasGlobalDimLE}{4966}) if $\mathrm{pd}_S(M) \le g$ for every $S$-module $M$ (finitely or infinitely generated).
+
+\begin{lemma}[{Schanuel's lemma and exact-sequence dimension shifting}]
+Let $0 \to K \xrightarrow{i} P \xrightarrow{\pi} M \to 0$ be a short exact sequence of $S$-modules with $P$ projective.
+\begin{enumerate}
+\item (Schanuel's lemma.) For any short exact sequence $0 \to K' \xrightarrow{i'} P' \xrightarrow{\pi'} M \to 0$ with $P'$ projective, $K \oplus P' \cong_S K' \oplus P$.
+\item (Syzygy independence.) For every $g \ge 0$, $\mathrm{pd}_S(M) \le g + 1$ holds if and only if $\mathrm{pd}_S(K) \le g$.
+\item (Summands and middle term.) For every $g \ge 0$: if $\mathrm{pd}_S(A \oplus B) \le g$, then $\mathrm{pd}_S(A) \le g$; and for any short exact sequence $0 \to A \to B \to C \to 0$, if $\mathrm{pd}_S(A) \le g$ and $\mathrm{pd}_S(C) \le g$, then $\mathrm{pd}_S(B) \le g$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1, projectivity of $P$ and surjectivity of $\pi'$ give $\alpha : P \to P'$ with $\pi' \circ \alpha = \pi$; projectivity of $P'$ and surjectivity of $\pi$ give $\beta : P' \to P$ with $\pi \circ \beta = \pi'$. Consider the pullback $E = \{(p, p') \in P \oplus P' : \pi(p) = \pi'(p')\}$. The map $\Phi : K \oplus P' \to E$, $\Phi(k, p') = (i(k) + \beta(p'), p')$, is an $S$-linear isomorphism: if $\Phi(k, p') = 0$ then $p' = 0$ and $i(k) = 0$, so $k = 0$; given $(p, p') \in E$, $\pi(p - \beta(p')) = \pi(p) - \pi'(p') = 0$, so $p - \beta(p') = i(k)$ for some $k \in K$ and $\Phi(k, p') = (p, p')$. Symmetrically, $\Psi : K' \oplus P \to E$, $\Psi(k', p) = (p, i'(k') + \alpha(p))$, is an $S$-linear isomorphism, yielding $\Psi^{-1} \circ \Phi : K \oplus P' \xrightarrow{\sim} K' \oplus P$.
+
+Next prove by simultaneous induction on $g \ge 0$ that $\mathrm{pd}_S(X) \le g$ and $Q$ projective imply $\mathrm{pd}_S(X \oplus Q) \le g$, and that $\mathrm{pd}_S(A \oplus B) \le g$ implies $\mathrm{pd}_S(A) \le g$ (from which part 2 follows immediately via part 1: if $\mathrm{pd}_S(M) \le g + 1$ is witnessed by $0 \to K' \to P' \to M \to 0$ with $\mathrm{pd}_S(K') \le g$, then $\mathrm{pd}_S(K' \oplus P) \le g$, hence $\mathrm{pd}_S(K \oplus P') \le g$, hence $\mathrm{pd}_S(K) \le g$). For $g = 0$, direct sums and direct summands of projective modules are projective. For $g + 1$: if $0 \to K_X \to P_X \to X \to 0$ has $P_X$ projective and $\mathrm{pd}_S(K_X) \le g$, then $0 \to K_X \to P_X \oplus Q \to X \oplus Q \to 0$ has $P_X \oplus Q$ projective and shows $\mathrm{pd}_S(X \oplus Q) \le g + 1$; conversely, choose canonical free presentations $0 \to K_A \to F_A \to A \to 0$ and $0 \to K_B \to F_B \to B \to 0$ (with $F_A = S^{(A)}$, $F_B = S^{(B)}$) to form $0 \to K_A \oplus K_B \to F_A \oplus F_B \to A \oplus B \to 0$, so if $\mathrm{pd}_S(A \oplus B) \le g + 1$ with witness $0 \to K' \to P' \to A \oplus B \to 0$ ($\mathrm{pd}_S(K') \le g$), part 1 gives $K_A \oplus K_B \oplus P' \cong_S K' \oplus (F_A \oplus F_B)$, which has $\mathrm{pd}_S \le g$ by the first claim at $g$, hence $\mathrm{pd}_S(K_A) \le g$ by the summand claim at $g$, hence $\mathrm{pd}_S(A) \le g + 1$.
+
+For the middle-term claim of part 3, induct on $g$ using the horseshoe lemma: for $g = 0$, $0 \to A \to B \to C \to 0$ splits because $C$ is projective, giving $B \cong_S A \oplus C$ projective. For $g + 1$, choose projective presentations $0 \to K_A \to P_A \xrightarrow{\pi_A} A \to 0$ and $0 \to K_C \to P_C \xrightarrow{\pi_C} C \to 0$ with $\mathrm{pd}_S(K_A) \le g$ and $\mathrm{pd}_S(K_C) \le g$ (via part 2). Given $0 \to A \xrightarrow{\iota} B \xrightarrow{\rho} C \to 0$, lift $\pi_C : P_C \to C$ along $\rho$ to $\widetilde{\pi}_C : P_C \to B$ and define $\pi_B : P_A \oplus P_C \to B$ by $\pi_B(u, v) = \iota(\pi_A(u)) + \widetilde{\pi}_C(v)$. A direct diagram chase confirms that $\pi_B$ is surjective and that its kernel $K_B = \ker(\pi_B)$ sits in a short exact sequence $0 \to K_A \to K_B \to K_C \to 0$ (sending $u \in K_A$ to $(u, 0)$ and $(u, v) \in K_B$ to $v \in K_C$); by the induction hypothesis $\mathrm{pd}_S(K_B) \le g$, whence $\mathrm{pd}_S(B) \le g + 1$.
+\end{proof}
+
+\begin{lemma}[{Auslander's transfinite filtration lemma and cyclic global dimension theorem \cite{Aus55}}]
+Let $S$ be a commutative ring, let $M$ be an $S$-module, let $(I, <)$ be a well-ordered set, and let $(F_i)_{i \in I}$ be a monotone family of $S$-submodules of $M$ ($i < j \implies F_i \subseteq F_j$) with $\sum_{i \in I} F_i = M$. For each $i \in I$, set $F_{< i} = \sum_{j < i} F_j \subseteq F_i$ and $Q_i = F_i / F_{< i}$.
+\begin{enumerate}
+\item If every $Q_i$ is $S$-projective, then $M \cong_S \bigoplus_{i \in I} Q_i$; consequently $M$ is $S$-projective, and if every $Q_i$ is $S$-free, then $M$ is $S$-free.
+\item For every integer $g \ge 0$, if $\mathrm{pd}_S(Q_i) \le g$ for every $i \in I$, then $\mathrm{pd}_S(M) \le g$.
+\item For every integer $g \ge 0$, if $\mathrm{pd}_S(S / J) \le g$ for every ideal $J \subseteq S$, then $\mathrm{gldim}(S) \le g$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1, because $Q_i = F_i / F_{< i}$ is projective, the quotient projection $F_i \twoheadrightarrow Q_i$ splits via a section $\sigma_i : Q_i \to F_i$; setting $P_i = \mathrm{im}(\sigma_i) \subseteq F_i$ gives $P_i \cong_S Q_i$, $P_i \cap F_{< i} = 0$, and $F_{< i} + P_i = F_i$. Consider the canonical summation map $\Phi : \bigoplus_{i \in I} P_i \to M$, $\Phi((x_i)_{i \in I}) = \sum_{i \in I} x_i$. If $v = (x_i) \neq 0$ lies in $\ker(\Phi)$, its finite nonempty support has a largest element $m \in I$ (since $<$ is a linear well-order); then $x_m = -\sum_{i < m} x_i \in P_m \cap F_{< m} = 0$, contradicting $m \in \mathrm{supp}(v)$. Thus $\Phi$ is injective. By transfinite induction along $(I, <)$, if $F_j \subseteq \mathrm{im}(\Phi)$ for all $j < i$, then $F_{< i} \subseteq \mathrm{im}(\Phi)$ and $P_i \subseteq \mathrm{im}(\Phi)$, so $F_i = F_{< i} + P_i \subseteq \mathrm{im}(\Phi)$; taking the sum over all $i \in I$ yields $\mathrm{im}(\Phi) = M$. Thus $M \cong_S \bigoplus_{i \in I} P_i \cong_S \bigoplus_{i \in I} Q_i$, which is projective (as a direct sum of projectives) and free when every $Q_i$ is free (taking the disjoint union of bases of the $P_i$).
+
+For part 2, induct on $g$. The case $g = 0$ is part 1. Suppose the claim holds for $g$, and assume $\mathrm{pd}_S(Q_i) \le g + 1$ for all $i \in I$. Form the canonical free module $P = S^{(M)}$ with standard basis $(e_m)_{m \in M}$ and surjection $\pi : P \twoheadrightarrow M$, $\pi(e_m) = m$, and set $K = \ker(\pi)$. Filter $P$ by the free submodules $P_i = S^{(F_i)} = \mathrm{span}_S\{e_m : m \in F_i\}$, and filter $K$ by $K_i = K \cap P_i$. By construction $i < j \implies K_i \subseteq K_j$, and for every $u \in K$, if $\mathrm{supp}(u) = \emptyset$ then $u = 0 \in \sum_i K_i$, while if $\mathrm{supp}(u) \neq \emptyset$, picking $i_m \in I$ with $m \in F_{i_m}$ for each $m \in \mathrm{supp}(u)$ and taking the maximum $i^*$ over the finite set $\mathrm{supp}(u)$ puts $u \in K \cap P_{i^*} = K_{i^*}$, so $\sum_{i \in I} K_i = K$. Set $P_{< i} = \sum_{j < i} P_j = \mathrm{span}_S\{e_m : m \in F_{< i}\}$ and $K_{< i} = \sum_{j < i} K_j \subseteq K \cap P_{< i}$. Actually $K_{< i} = K \cap P_{< i}$: any nonzero $u \in K \cap P_{< i}$ has each $m \in \mathrm{supp}(u)$ inside $F_{j_m}$ for some $j_m < i$, and taking $j^* = \max_{m \in \mathrm{supp}(u)} j_m < i$ places $u \in K \cap P_{j^*} = K_{j^*} \subseteq K_{< i}$. Moreover $P_i / P_{< i} \cong_S S^{(F_i \setminus F_{< i})}$ is $S$-free (filtering out the $F_{< i}$-coordinates gives a direct-sum complement $\mathrm{span}_S\{e_m : m \in F_i \setminus F_{< i}\}$ of $P_{< i}$ in $P_i$), hence projective. Finally, there is a short exact sequence
+
+\[
+0 \longrightarrow K_i / K_{< i} \longrightarrow P_i / P_{< i} \xrightarrow{\;\overline{\pi}_i\;} F_i / F_{< i} \longrightarrow 0,
+\]
+
+where $\overline{\pi}_i(u + P_{< i}) = \pi(u) + F_{< i}$: surjectivity holds because $\pi(e_m) = m$ for $m \in F_i$; injectivity of $K_i / K_{< i} \to P_i / P_{< i}$ is $K_i \cap P_{< i} = K \cap P_{< i} = K_{< i}$; and if $u \in P_i$ satisfies $\pi(u) \in F_{< i}$, then $u - e_{\pi(u)} \in K_i$ (as $e_{\pi(u)} \in P_{< i} \subseteq P_i$ and $\pi(u - e_{\pi(u)}) = 0$) maps to the same class as $u$ in $P_i / P_{< i}$, proving exactness in the middle. Since $P_i / P_{< i}$ is projective and $\mathrm{pd}_S(F_i / F_{< i}) = \mathrm{pd}_S(Q_i) \le g + 1$, Lemma 5.1(2) yields $\mathrm{pd}_S(K_i / K_{< i}) \le g$ for every $i \in I$. By the induction hypothesis applied to $(K_i)_{i \in I}$, $\mathrm{pd}_S(K) \le g$, and $0 \to K \to P \to M \to 0$ gives $\mathrm{pd}_S(M) \le g + 1$.
+
+For part 3, let $M$ be any $S$-module. By Zermelo's well-ordering theorem, endow $I = M$ with a well-ordering $<$, and set $F_m = \sum_{x \le m} S x$ ($x < m$ or $x = m$). Then $F_{< m} = \sum_{x < m} S x$ and $F_m = F_{< m} + S m$, so the $S$-linear surjection $S \twoheadrightarrow F_m / F_{< m}$, $s \mapsto s m + F_{< m}$, induces $F_m / F_{< m} \cong_S S / J_m$ for the transporter ideal $J_m = \{s \in S : s m \in F_{< m}\}$. Thus $\mathrm{pd}_S(F_m / F_{< m}) \le g$ for all $m \in M$, and part 2 yields $\mathrm{pd}_S(M) \le g$ (since $\sum_{m \in M} F_m = M$, with $M = 0$ already projective when $I = \emptyset$).
+\end{proof}
+
+\subsection{Kaplansky's theorem for projective modules of arbitrary rank}
+
+\begin{theorem}[{Kaplansky \cite{Kap58}; \leandecl{kaplansky\string_\allowbreak free\string_\allowbreak of\string_\allowbreak projective\string_\allowbreak of\string_\allowbreak isLocal\allowbreak Ring}{6438}}]
+Let $(S, \mathfrak{m})$ be a commutative local ring and let $P$ be any (finitely or infinitely generated) projective $S$-module. Then $P$ is a free $S$-module.
+\end{theorem}
+
+\begin{proof}
+Split the proof into two steps following Kaplansky \cite{Kap58}: first reduce any projective module (of arbitrary cardinality) to a transfinite filtration with countably generated projective successive quotients, and then prove that every countably generated projective module over a local ring is free.
+
+\emph{Step 1 (Countably generated projective modules over a local ring are free).} It suffices to prove the following \emph{summand extraction claim}: if $M$ is a free $S$-module, $e : M \to M$ is an $S$-linear idempotent ($e^2 = e$), and $x \in \mathrm{im}(e)$, then there exist free $S$-submodules $L, M' \subseteq M$ and an $S$-linear idempotent $e' : M' \to M'$ such that $M = L \oplus M'$, $x \in L \subseteq \mathrm{im}(e)$, and $\mathrm{im}(e') = \mathrm{im}(e) \cap M'$ (so $\mathrm{im}(e) = L \oplus \mathrm{im}(e')$). Indeed, once this holds, if $Q$ is generated by a sequence $(g_n)_{n \ge 0}$ and realized as $\mathrm{im}(e)$ for an idempotent $e$ on a free module $M$, recursively define triples $(M_n, e_n, A_n)$ starting at $(M_0, e_0, A_0) = (M, e, 0)$ with $\mathrm{im}(e) = A_n \oplus \mathrm{im}(e_n)$: decompose $g_n = a_n + r_n$ with $a_n \in A_n$ and $r_n \in \mathrm{im}(e_n) \subseteq M_n$, apply summand extraction to $(M_n, e_n, r_n)$ to obtain $M_n = L_n \oplus M_{n+1}$ and $e_{n+1}$ with $r_n \in L_n \subseteq \mathrm{im}(e_n)$ and $\mathrm{im}(e_n) = L_n \oplus \mathrm{im}(e_{n+1})$, and set $A_{n+1} = A_n \oplus L_n$ (free as a direct sum of two free modules, containing $g_n = a_n + r_n$). Then $(A_n)_{n \ge 0}$ is a chain of submodules exhausting $Q = \mathrm{im}(e)$ with $A_0 = 0$ and $A_{n+1} / A_n \cong_S L_n$ free for every $n \ge 0$, so Lemma 5.2(1) indexed by $(\mathbb{N}, <)$ shows that $Q$ is free.
+
+To prove the summand extraction claim, among all bases $\mathcal{B} = (b_j)_{j \in J}$ of $M$, choose one minimizing the support cardinality $m = |\mathrm{supp}_{\mathcal{B}}(x)|$. If $m = 0$, then $x = 0$, and $(L, M', e') = (0, M, e)$ suffices. Suppose $m \ge 1$, enumerate $T = \mathrm{supp}_{\mathcal{B}}(x) = \{j_1, \ldots, j_m\}$, and write $x = \sum_{r=1}^m c_r b_{j_r}$ with $c_r \in S \setminus \{0\}$. Observe that \emph{no} coefficient $c_k$ is an $S$-linear combination $\sum_{r \neq k} d_r c_r$ of the remaining coefficients: if $c_k = \sum_{r \neq k} d_r c_r$, replacing $b_{j_r}$ by $b'_{j_r} = b_{j_r} + d_r b_{j_k}$ for each $r \neq k$ and keeping $b'_j = b_j$ for $j \in \{j_k\} \cup (J \setminus T)$ defines a new basis $\mathcal{B}'$ of $M$ (with explicit inverse shear $b_{j_r} \mapsto b_{j_r} - d_r b_{j_k}$) in which $x = \sum_{r \neq k} c_r b'_{j_r}$ has support of size at most $m - 1$, contradicting minimality of $m$.
+
+Now form the $m \times m$ matrix $U = (u_{r,k})_{1 \le r, k \le m}$ over $S$ with $u_{r,k}$ equal to the $b_{j_k}$-coordinate of $e(b_{j_r})$ in $\mathcal{B}$. Since $e(x) = x$, equating $b_{j_k}$-coordinates in $x = \sum_{r=1}^m c_r e(b_{j_r})$ gives $c_k = \sum_{r=1}^m u_{r,k} c_r$, or
+
+\[
+(1 - u_{k,k}) c_k = \sum_{r \neq k} u_{r,k} c_r \qquad (1 \le k \le m).
+\]
+
+Because $(S, \mathfrak{m})$ is local, $S \setminus \mathfrak{m} = S^\times$. If $1 - u_{k,k} \notin \mathfrak{m}$, multiplying the $k$-th coordinate relation by $(1 - u_{k,k})^{-1}$ expresses $c_k$ as an $S$-linear combination of $\{c_r : r \neq k\}$, impossible; hence $1 - u_{k,k} \in \mathfrak{m}$ for every $k$. Similarly, if $u_{r_0, k} \notin \mathfrak{m}$ for some $r_0 \neq k$, solving the $k$-th coordinate relation for $u_{r_0, k} c_{r_0}$ and multiplying by $u_{r_0, k}^{-1}$ expresses $c_{r_0}$ as an $S$-linear combination of $\{c_r : r \neq r_0\}$, impossible; hence $u_{r,k} \in \mathfrak{m}$ for all $r \neq k$. Reducing modulo $\mathfrak{m}$ sends $U$ to the identity matrix $I_m$ over $S / \mathfrak{m}$, so $\det(U) \equiv 1 \pmod{\mathfrak{m}}$, whence $\det(U) \in S^\times$ and $U \in \mathrm{GL}_m(S)$ with inverse $V = U^{-1}$. Writing $e(b_{j_r}) = \sum_{k=1}^m u_{r,k} b_{j_k} + w_r$ where $\mathrm{supp}_{\mathcal{B}}(w_r) \subseteq J \setminus T$, the $S$-linear endomorphisms $\alpha, \beta : M \to M$ sending $b_j \mapsto b_j$ for $j \in J \setminus T$ (hence fixing every $w_r$) and sending $b_{j_r} \mapsto e(b_{j_r})$ and $b_{j_r} \mapsto \sum_{k=1}^m v_{r,k}(b_{j_k} - w_k)$ respectively satisfy $\alpha \circ \beta = \mathrm{id}_M = \beta \circ \alpha$ because $V U = I_m = U V$. Thus $\widetilde{\mathcal{B}} = (\alpha(b_j))_{j \in J}$ is a basis of $M$ with $\widetilde{b}_{j_r} = e(b_{j_r})$ for $1 \le r \le m$. Taking $L = \mathrm{span}_S\{\widetilde{b}_{j_1}, \ldots, \widetilde{b}_{j_m}\}$ and $M' = \mathrm{span}_S\{\widetilde{b}_j : j \in J \setminus T\}$ gives free modules with $M = L \oplus M'$, $L \subseteq \mathrm{im}(e)$, and $x = e(x) = \sum_{r=1}^m c_r e(b_{j_r}) \in L$. Letting $\pi_{M'} : M \to M'$ be the coordinate projection with kernel $L$, the restriction $e' = \pi_{M'} \circ e|_{M'} : M' \to M'$ satisfies $e'(y) = e(y) - \pi_L(e(y)) \in \mathrm{im}(e)$ for every $y \in M'$ (as $\pi_L(e(y)) \in L \subseteq \mathrm{im}(e)$), whence $e(e'(y)) = e'(y)$ and $e'(e'(y)) = \pi_{M'}(e'(y)) = e'(y)$; moreover every $z \in \mathrm{im}(e) \cap M'$ satisfies $e'(z) = \pi_{M'}(e(z)) = \pi_{M'}(z) = z$, proving $\mathrm{im}(e') = \mathrm{im}(e) \cap M'$.
+
+\emph{Step 2 (Transfinite devissage to countably generated summands).} Let $P$ be any projective $S$-module. Embed $P$ as a direct summand of a free module $F$ with basis $(b_j)_{j \in J}$, so $F = P \oplus Q$ with idempotent projection $e : F \to F$ onto $P$ and complementary projection $1 - e$ onto $Q$. For any subset $A \subseteq J$, write $F(A) = \mathrm{span}_S\{b_j : j \in A\}$. Define the \emph{closure} of any countable subset $C_0 \subseteq J$ inductively by $C_{n+1} = C_n \cup \bigcup_{j \in C_n} (\mathrm{supp}(e(b_j)) \cup \mathrm{supp}((1 - e)(b_j)))$ and $\overline{C}_0 = \bigcup_{n \ge 0} C_n$: since each $\mathrm{supp}(e(b_j))$ and $\mathrm{supp}((1 - e)(b_j))$ is finite, $\overline{C}_0$ is still countable, and $F(\overline{C}_0)$ is invariant under both $e$ and $1 - e$. Well-order $J$ by $<$ and define an increasing family $(J_j)_{j \in J}$ of subsets of $J$ by transfinite recursion: having defined $J_k$ for all $k < j$, set $J_{< j} = \bigcup_{k < j} J_k$ (which is $e$- and $(1 - e)$-invariant), and set $J_j = J_{< j}$ if $j \in J_{< j}$, while if $j \notin J_{< j}$ set $J_j = J_{< j} \cup \overline{\{j\}}$. In either case $j \in J_j$, $J_j$ is $e$- and $(1 - e)$-invariant, $J_j \setminus J_{< j} \subseteq \overline{\{j\}}$ is countable, and $\bigcup_{j \in J} J_j = J$. Now filter $P$ by $P_j = P \cap F(J_j) = e(F(J_j))$; then $P_{< j} = \sum_{k < j} P_k = P \cap F(J_{< j}) = e(F(J_{< j}))$ (any element of $P \cap F(J_{< j})$ involves finitely many basis elements of $J_{< j}$, hence lies in $P \cap F(J_k) = P_k$ for their maximum $k < j$), and $\sum_{j \in J} P_j = P$. Because $F(J_j)$ and $F(J_{< j})$ are $e$-invariant, $e$ descends to an idempotent on the free quotient $F(J_j) / F(J_{< j}) \cong_S S^{(J_j \setminus J_{< j})}$ whose image is isomorphic to $P_j / P_{< j}$ (and complement $(1 - e)(F(J_j)) / (1 - e)(F(J_{< j}))$). Thus each $P_j / P_{< j}$ is a direct summand of the countably generated free module $S^{(J_j \setminus J_{< j})}$, hence is countably generated and projective, and therefore \emph{free} by Step 1. Applying Lemma 5.2(1) to $(P_j)_{j \in J}$ concludes that $P$ is free.
+\end{proof}
+
+\subsection{The Auslander--Buchsbaum--Serre global dimension theorem}
+
+\begin{lemma}[{Regular-parameter quotient and projective-dimension lifting}]
+Let $(S, \mathfrak{m}, k)$ be a commutative local Noetherian ring.
+\begin{enumerate}
+\item If $S$ is regular local of positive Krull dimension $\dim(S) = g \ge 1$, then there exists $x \in \mathfrak{m} \setminus \mathfrak{m}^2$ such that $x$ is a nonzerodivisor in $S$ and $S / (x)$ is a regular local Noetherian ring with $\mu_{S/(x)}(\mathfrak{m} / (x)) = g - 1$ (and therefore $S$ is an integral domain, by induction on $g$).
+\item Let $x \in \mathfrak{m}$ be a nonzerodivisor in $S$ and let $N$ be a finitely generated $S$-module on which $x$ is a nonzerodivisor ($x y = 0 \implies y = 0$ for $y \in N$). For every integer $h \ge 0$, if $\mathrm{pd}_{S/(x)}(N / x N) \le h$, then $\mathrm{pd}_S(N) \le h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For part 1, prove simultaneously by induction on $g = \mu_S(\mathfrak{m}) = \dim(S) \ge 0$ that every regular local ring of dimension $g$ is an integral domain and admits such an $x$ when $g \ge 1$. When $g = 0$, $\mu_S(\mathfrak{m}) = 0$ implies $\mathfrak{m} = 0$, so $S$ is a field and hence an integral domain. Suppose $g \ge 1$ and the domain statement holds for $g - 1$. Let $\{\mathfrak{p}_1, \ldots, \mathfrak{p}_t\}$ be the finite set of minimal prime ideals of the Noetherian ring $S$. Each $\mathfrak{p}_i$ has height $0 < g = \mathrm{ht}(\mathfrak{m})$, so $\mathfrak{p}_i \subsetneq \mathfrak{m}$. Moreover $\mathfrak{m} \not\subseteq \mathfrak{m}^2$ (otherwise Nakayama's lemma forces $\mathfrak{m} = 0$ and $g = 0$). To choose $x \in \mathfrak{m} \setminus (\mathfrak{m}^2 \cup \bigcup_{i=1}^t \mathfrak{p}_i)$, first pick $b \in \mathfrak{m} \setminus \mathfrak{m}^2$ and put $E = \{i \in \{1, \ldots, t\} : b \in \mathfrak{p}_i\}$. If $E = \emptyset$, set $x = b$. Otherwise, form the ideal $I = \mathfrak{m}^2 \cap \bigcap_{j \notin E} \mathfrak{p}_j \subseteq \mathfrak{m}$: for every $i \in E$, one has $I \not\subseteq \mathfrak{p}_i$, because primality of $\mathfrak{p}_i$ would force either $\mathfrak{m} \subseteq \mathfrak{p}_i$ (contradicting $\mathfrak{p}_i \subsetneq \mathfrak{m}$) or $\mathfrak{p}_j \subseteq \mathfrak{p}_i$ for some $j \notin E$ (contradicting minimality of the distinct prime ideals $\mathfrak{p}_1, \ldots, \mathfrak{p}_t$). Standard prime avoidance for the prime ideals $\{\mathfrak{p}_i : i \in E\}$ therefore furnishes $c \in I \setminus \bigcup_{i \in E} \mathfrak{p}_i$, and $x = b + c \in \mathfrak{m}$ lies outside $\mathfrak{m}^2$ (as $c \in \mathfrak{m}^2$ and $b \notin \mathfrak{m}^2$), outside $\mathfrak{p}_i$ for every $i \in E$ (as $b \in \mathfrak{p}_i$ and $c \notin \mathfrak{p}_i$), and outside $\mathfrak{p}_j$ for every $j \notin E$ (as $c \in \mathfrak{p}_j$ and $b \notin \mathfrak{p}_j$).
+
+Extend the nonzero class $\overline{x} \in \mathfrak{m} / \mathfrak{m}^2$ to a $k$-basis $\overline{x}, \overline{x}_2, \ldots, \overline{x}_g$ of $\mathfrak{m} / \mathfrak{m}^2$; by Nakayama's lemma $\mathfrak{m} = (x, x_2, \ldots, x_g)$, so the quotient ring $\overline{S} = S / (x)$ is local Noetherian with maximal ideal $\overline{\mathfrak{m}} = (\overline{x}_2, \ldots, \overline{x}_g)$ satisfying $\mu_{\overline{S}}(\overline{\mathfrak{m}}) \le g - 1$. On the other hand, every prime chain $\overline{\mathfrak{q}}_0 \subsetneq \ldots \subsetneq \overline{\mathfrak{q}}_s$ in $\overline{S}$ lifts to a prime chain $\mathfrak{q}_0 \subsetneq \ldots \subsetneq \mathfrak{q}_s$ in $S$ with $x \in \mathfrak{q}_0$; since $x \notin \mathfrak{p}_i$ for every minimal prime $\mathfrak{p}_i$, $\mathfrak{q}_0$ strictly contains some minimal prime $\mathfrak{p}_{i_0}$, giving $s + 1 \le \dim(S) = g$, while conversely $\dim(\overline{S}) \ge \dim(S) - 1 = g - 1$ by Krull's principal ideal theorem ($\mathrm{ht}(\mathfrak{m}) \le \mathrm{ht}(\overline{\mathfrak{m}}) + 1$). Combined with $\dim(\overline{S}) \le \mu_{\overline{S}}(\overline{\mathfrak{m}}) \le g - 1$, this forces $\dim(\overline{S}) = \mu_{\overline{S}}(\overline{\mathfrak{m}}) = g - 1$, so $\overline{S} = S / (x)$ is regular local of dimension $g - 1$. By the induction hypothesis, $\overline{S}$ is an integral domain, so $(x)$ is a prime ideal of $S$. Because $x$ lies in no minimal prime of $S$, $(x)$ strictly contains some minimal prime $\mathfrak{p}$ of $S$. For any $y \in \mathfrak{p}$, write $y = x z$; since $x \notin \mathfrak{p}$ and $\mathfrak{p}$ is prime, $z \in \mathfrak{p}$. Thus $\mathfrak{p} = x \mathfrak{p} \subseteq \mathfrak{m} \mathfrak{p}$, and Nakayama's lemma (as $\mathfrak{p}$ is finitely generated) gives $\mathfrak{p} = 0$. Therefore $S$ is an integral domain, and $x \neq 0$ (as $x \notin \mathfrak{m}^2$) is a nonzerodivisor in $S$.
+
+For part 2, put $\overline{S} = S / (x)$ and induct on $h \ge 0$. When $h = 0$, $N / x N$ is a finitely generated projective $\overline{S}$-module over the local ring $\overline{S}$, hence free over $\overline{S}$ by Theorem 5.1 (or the finite-rank case): pick elements $e_1, \ldots, e_r \in N$ whose images form an $\overline{S}$-basis of $N / x N$, and form $\Phi : S^r \to N$, $(s_1, \ldots, s_r) \mapsto \sum_{j=1}^r s_j e_j$. Since $N = \mathrm{im}(\Phi) + x N \subseteq \mathrm{im}(\Phi) + \mathfrak{m} N$ and $N$ is finitely generated, Nakayama's lemma gives $\mathrm{im}(\Phi) = N$. For $K = \ker(\Phi)$, let $v = (s_1, \ldots, s_r) \in K$; reducing $\sum_{j=1}^r s_j e_j = 0$ modulo $x N$ forces $s_j = x t_j$ for all $j$, so $x \Phi(t_1, \ldots, t_r) = \Phi(v) = 0$; since $x$ is a nonzerodivisor on $N$, $(t_1, \ldots, t_r) \in K$ and $v \in x K$. Thus $K = x K \subseteq \mathfrak{m} K$; since $S$ is Noetherian, $K \subseteq S^r$ is finitely generated, so Nakayama's lemma gives $K = 0$. Hence $N \cong_S S^r$ is free, and $\mathrm{pd}_S(N) \le 0$.
+
+For the inductive step from $h$ to $h + 1$, since $N$ is finitely generated, pick a surjection $\pi : F \twoheadrightarrow N$ from a finitely generated free $S$-module $F = S^r$, with finitely generated kernel $K = \ker(\pi)$. Since $x$ is a nonzerodivisor in $S$, $x$ is a nonzerodivisor on $F$ and hence on $K \subseteq F$. Tensoring $0 \to K \to F \xrightarrow{\pi} N \to 0$ with $\overline{S} = S / (x)$ gives a short exact sequence of $\overline{S}$-modules $0 \to K / x K \to F / x F \to N / x N \to 0$: only injectivity of $K / x K \to F / x F$ needs checking, and if $u \in K \cap x F$, writing $u = x w$ with $w \in F$ gives $x \pi(w) = \pi(u) = 0$ in $N$, whence $\pi(w) = 0$ (as $x$ is a nonzerodivisor on $N$), so $w \in K$ and $u \in x K$. Since $F / x F \cong_{\overline{S}} \overline{S}^r$ is $\overline{S}$-projective and $\mathrm{pd}_{\overline{S}}(N / x N) \le h + 1$, Lemma 5.1(2) over $\overline{S}$ gives $\mathrm{pd}_{\overline{S}}(K / x K) \le h$. By the induction hypothesis, $\mathrm{pd}_S(K) \le h$, so $0 \to K \to F \to N \to 0$ yields $\mathrm{pd}_S(N) \le h + 1$.
+\end{proof}
+
+\begin{theorem}[{Auslander--Buchsbaum--Serre theorem \cite{Aus55,AB57,Wei94}; \leandecl{aus\allowbreak lander\string_\allowbreak buchs\allowbreak baum\string_\allowbreak serre\string_\allowbreak global\allowbreak DimLE}{7140}}]
+Every commutative regular local Noetherian ring $(S, \mathfrak{m}, k)$ is an integral domain and satisfies $\mathrm{gldim}(S) \le g$, where $g = \mu_S(\mathfrak{m}) = \dim_k(\mathfrak{m} / \mathfrak{m}^2) = \dim(S)$ (so every $S$-module, finitely or infinitely generated, has projective dimension at most $g$).
+\end{theorem}
+
+\begin{proof}
+The domain assertion is Lemma 5.3(1). For $\mathrm{gldim}(S) \le g$, prove first by induction on $g$ that $\mathrm{pd}_S(M) \le g$ for every \emph{finitely generated} $S$-module $M$. When $g = 0$, $\mathfrak{m} = 0$, so $S$ is a field and every $S$-module is free, hence $\mathrm{pd}_S(M) \le 0$. Suppose $g \ge 1$ and the finite-module bound holds for $g - 1$. By Lemma 5.3(1), pick a nonzerodivisor $x \in \mathfrak{m} \setminus \mathfrak{m}^2$ such that $\overline{S} = S / (x)$ is regular local with $\mu_{\overline{S}}(\mathfrak{m} / (x)) = g - 1$. Given a finitely generated $S$-module $M$, choose a finite free presentation $0 \to K \to S^r \to M \to 0$. Since $S$ is Noetherian, $K$ is finitely generated, and since $x$ is a nonzerodivisor in $S$, $x$ is a nonzerodivisor on $K \subseteq S^r$. Now $K / x K$ is a finitely generated $\overline{S}$-module, so the induction hypothesis gives $\mathrm{pd}_{\overline{S}}(K / x K) \le g - 1$. Lemma 5.3(2) lifts this to $\mathrm{pd}_S(K) \le g - 1$, and $0 \to K \to S^r \to M \to 0$ implies $\mathrm{pd}_S(M) \le g$.
+
+In particular, $\mathrm{pd}_S(S / J) \le g$ for every ideal $J \subseteq S$. Auslander's global dimension reduction (Lemma 5.2(3)) concludes that $\mathrm{gldim}(S) \le g$ for all $S$-modules.
+\end{proof}
+
+\subsection{Bounded projective and free derived models for $p = 0$ (connected) and $q = 0$}
+
+\begin{lemma}[{Dimension shifting along an acyclic tail}]
+Let $S$ be a commutative ring satisfying $\mathrm{gldim}(S) \le g$, and let $M$ be a degreewise $S$-projective left differential graded $A$-module satisfying $H^n(M) = 0$ for all $n < a$ ($a \in \mathbb{Z}$). Set $m = a - g$. Then $M^m / B^m(M)$ is $S$-projective, and there exists an $S$-projective submodule $C \subseteq M^m$ with $M^m = B^m(M) \oplus C$.
+\end{lemma}
+
+\begin{proof}
+Set $Q_k = M^{a - k} / B^{a - k}(M)$ for $0 \le k \le g$. For every $0 \le k < g$, one has $a - (k + 1) < a$, so $Z^{a - k - 1}(M) = B^{a - k - 1}(M)$, and therefore $d_M^{a - k - 1}$ induces an $S$-linear isomorphism $Q_{k+1} = M^{a - k - 1} / Z^{a - k - 1}(M) \xrightarrow{\sim} B^{a - k}(M)$, placing $Q_{k+1}$ in the short exact sequence
+\[
+0 \longrightarrow Q_{k+1} \longrightarrow M^{a - k} \longrightarrow Q_k \longrightarrow 0.
+\]
+Since $\mathrm{pd}_S(Q_0) \le g$ (by $\mathrm{gldim}(S) \le g$) and each $M^{a - k}$ is $S$-projective, $g$-fold application of Lemma 5.1(2) yields $\mathrm{pd}_S(Q_k) \le g - k$ for every $0 \le k \le g$. At $k = g$, $\mathrm{pd}_S(Q_g) \le 0$, so $Q_g = M^m / B^m(M)$ is $S$-projective. Choosing a section $\sigma : M^m / B^m(M) \to M^m$ of the quotient map and setting $C = \mathrm{im}(\sigma) \cong_S M^m / B^m(M)$ gives $C$ projective with $M^m = B^m(M) \oplus C$.
+\end{proof}
+
+\begin{theorem}[{Bounded projective and free truncation in $[a - g, D]$ when $A^{<0} = 0$ and $A^0 = S \cdot 1_A$; \leandecl{bounded\string_\allowbreak free\string_\allowbreak derived\allowbreak Model\string_\allowbreak of\string_\allowbreak nonneg\string_\allowbreak connected}{7385}}]
+Let $S$ be a commutative ring with $\mathrm{gldim}(S) \le g$, let $A$ be a (not necessarily commutative) cohomological differential graded $S$-algebra with arbitrary differential satisfying $A^i = 0$ for all $i < 0$ and $A^0 = S \cdot 1_A$, and let $M$ be a degreewise $S$-projective left differential graded $A$-module with $M^n = 0$ for all $n > D$ and $H^n(M) = 0$ for all $n < a$. Then there exist a left differential graded $A$-module $N$ supported in $[a - g, D]$ and a degreewise injective quasi-isomorphism $\iota : N \hookrightarrow M$ (hence $M \simeq_{\mathrm{D}(A)} N$) such that $N$ is degreewise $S$-projective, degreewise $S$-free whenever $S$ is local, and degreewise finite-free whenever $S$ is local Noetherian and each $M^n$ is finitely generated over $S$.
+\end{theorem}
+
+\begin{proof}
+Set $m = a - g$ and choose $C \subseteq M^m$ with $M^m = B^m(M) \oplus C$ and $C$ projective by Lemma 5.4. Define a graded submodule $N \subseteq M$ by $N^n = 0$ for $n < m$, $N^m = C$, and $N^n = M^n$ for $n > m$. Closure under $d_M$ is immediate ($d_M^m(C) \subseteq M^{m+1} = N^{m+1}$). For $x \in A^i$ and $v \in N^j$: if $i < 0$, then $x = 0$; if $i > 0$, then either $j < m$ (so $v = 0$) or $j \ge m$ (so $i + j > m$ and $x \cdot v \in M^{i+j} = N^{i+j}$); if $i = 0$, connectivity writes $x = s \cdot 1_A$ with $s \in S$, so $x \cdot v = s v \in N^j$ because $N^j$ is an $S$-submodule (in particular at $j = m$, $C$ is closed under scalar multiplication by $S$). Thus $N$ is a differential graded submodule of $M$, supported in $[m, D]$. Check that $\iota : N \hookrightarrow M$ is a quasi-isomorphism:
+\begin{itemize}
+\item For $n < m$, $N^n = 0$ and $H^n(M) = 0$ (since $n < m = a - g \le a$).
+\item For $n = m$, $B^m(N) = 0$; if $z \in Z^m(N) \cap B^m(M) = (C \cap Z^m(M)) \cap B^m(M)$, then $z \in C \cap B^m(M) = 0$; and given any $z \in Z^m(M)$, write $z = b + c$ with $b \in B^m(M)$ and $c \in C$, noting $d_M^m(c) = d_M^m(z) - d_M^m(b) = 0$, so $c \in Z^m(N)$ with $z - c = b \in B^m(M)$.
+\item For $n = m + 1$, $Z^{m+1}(N) = Z^{m+1}(M)$, and every $d_M^m(w) \in B^{m+1}(M)$ splits via $w = b + c$ ($b \in B^m(M)$, $c \in C = N^m$) as $d_M^m(b) + d_M^m(c) = d_M^m(c) \in B^{m+1}(N)$.
+\item For $n > m + 1$, $N^{n-1} = M^{n-1}$ and $N^n = M^n$, so $H^n(\iota)$ is immediate.
+\end{itemize}
+
+Each $N^n$ is projective ($0$, $C$, or $M^n$), hence free when $S$ is local by Theorem 5.1, and finitely generated over $S$ when $S$ is Noetherian and $M^n$ is finitely generated (since $N^n \subseteq M^n$).
+\end{proof}
+
+\begin{corollary}[{Regular local case for connected nonnegatively graded algebras; \leandecl{regular\allowbreak Local\string_\allowbreak bounded\string_\allowbreak free\string_\allowbreak of\string_\allowbreak nonneg\string_\allowbreak connected}{7454}}]
+Over any commutative regular local Noetherian ring $S$, if $A$ satisfies $A^i = 0$ for all $i < 0$ and $A^0 = S \cdot 1_A$, then every bounded-above degreewise $S$-free left differential graded $A$-module $M$ with bounded cohomology satisfies $M \simeq_{\mathrm{D}(A)} N$ for a bounded degreewise $S$-free left differential graded $A$-module $N$ (degreewise finite-free whenever $M$ is).
+\end{corollary}
+
+\begin{proof}
+Combine Theorem 5.2 with Theorem 5.3.
+\end{proof}
+
+\begin{theorem}[{Bounded projective and free truncation in $[a - g, D]$ when $A^{>0} = 0$; \leandecl{bounded\string_\allowbreak free\string_\allowbreak derived\allowbreak Model\string_\allowbreak of\string_\allowbreak nonpos\string_\allowbreak global\allowbreak Dim}{7480}}]
+Let $S$ be a commutative ring with $\mathrm{gldim}(S) \le g$, let $A$ be a (not necessarily commutative or connected) cohomological differential graded $S$-algebra with arbitrary differential satisfying $A^i = 0$ for all $i > 0$, and let $M$ be a degreewise $S$-projective left differential graded $A$-module with $M^n = 0$ for all $n > D$ and $H^n(M) = 0$ for all $n < a$. Then there exist a left differential graded $A$-module $N$ supported in $[a - g, D]$ and a degreewise surjective quasi-isomorphism $\pi : M \twoheadrightarrow N$ (hence $M \simeq_{\mathrm{D}(A)} N$) such that $N$ is degreewise $S$-projective, degreewise $S$-free whenever $S$ is local, and degreewise finite-free whenever $S$ is local and each $M^n$ is finitely generated over $S$.
+\end{theorem}
+
+\begin{proof}
+Set $m = a - g \le a$, so $H^n(M) = 0$ for all $n < m$. Form the lower kernel submodule $K \subseteq M$ from Theorem 4.1 at cutoff $m$ ($K^n = M^n$ for $n < m$, $K^m = B^m(M)$, $K^n = 0$ for $n > m$): as proved there, $K$ is an acyclic differential graded submodule of $M$, so $\pi : M \twoheadrightarrow N = M / K$ is a degreewise surjective quasi-isomorphism and $N$ is supported in $[m, D]$. Moreover $N^n = 0$ for $n < m$, $N^m = M^m / B^m(M)$ is $S$-projective by Lemma 5.4, and $N^n \cong_S M^n$ is $S$-projective for $n > m$. When $S$ is local, Theorem 5.1 makes every $N^n$ free, and if each $M^n$ is finitely generated then so is its quotient $N^n$.
+\end{proof}
+
+\begin{corollary}[{Regular local case for nonpositively graded algebras; \leandecl{regular\allowbreak Local\string_\allowbreak bounded\string_\allowbreak free\string_\allowbreak of\string_\allowbreak nonpos}{7542}}]
+Over any commutative regular local Noetherian ring $S$, if $A$ satisfies $A^i = 0$ for all $i > 0$, then every bounded-above degreewise $S$-free left differential graded $A$-module $M$ with bounded cohomology satisfies $M \simeq_{\mathrm{D}(A)} N$ for a bounded degreewise $S$-free left differential graded $A$-module $N$ (degreewise finite-free whenever $M$ is).
+\end{corollary}
+
+\begin{proof}
+Combine Theorem 5.2 with Theorem 5.5.
+\end{proof}
+
+\section{Sharpness of Connectivity and Base-Ring Regularity}
+
+\subsection{Failure without degree-zero connectivity for every $q \ge 2$}
+
+\begin{theorem}[{Sharpness of degree-zero connectivity; \leandecl{non\allowbreak connected\string_\allowbreak nonneg\string_\allowbreak no\string_\allowbreak bounded\allowbreak Below\string_\allowbreak derived\allowbreak Model}{8329}}]
+For every nontrivial commutative ring $S$ and every integer $q \ge 2$, there exist a cohomological differential graded $S$-algebra $B_q$ supported in $[0, q]$ (bounded, zero differential, degreewise finite-free of total $S$-rank $3$ with $B_q^0 \cong_S S^2$ and $B_q^q \cong_S S$, strictly graded-commutative, strictly commutative, and not connected) and a left differential graded $B_q$-module $L_q$ supported in $(-\infty, 0]$ (bounded above, degreewise finite-free of $S$-rank at most $2$ in every degree, with $H^0(L_q) \cong_S S$, $H^{-1}(L_q) \cong_S S$, and $H^n(L_q) = 0$ for $n \notin \{-1, 0\}$) such that no bounded-below left differential graded $B_q$-module $N$ satisfies $L_q \simeq_{\mathrm{D}(B_q)} N$.
+\end{theorem}
+
+\begin{proof}
+Define $B_q$ by $B_q^0 = S \oplus S$ with multiplication $(a_1, a_2)(b_1, b_2) = (a_1 b_1, a_1 b_2 + a_2 b_1)$ (that is, $S[u] / (u^2)$ with $1 = (1, 0)$ and $u = (0, 1)$), $B_q^q = S \cdot y$, and $B_q^n = 0$ for $n \notin \{0, q\}$, with $d_{B_q} = 0$ and remaining products $(a_1, a_2) \cdot (c y) = (a_1 c) y = (c y) \cdot (a_1, a_2)$ and $y^2 = 0$. In particular $u^2 = u y = y u = y^2 = 0$. By definition, $B_q$ is supported in $[0, q]$, degreewise finite-free of total rank $3$, strictly commutative, strictly graded-commutative (the product of any two odd-degree elements is $0$, since only $q$ can be odd and $y^2 = 0$), and not connected because $u = (0, 1)$ is not of the form $(s, 0)$ for any $s \in S$ (as $1_S \neq 0_S$).
+
+Define $L_q$ by $L_q^n = 0$ for $n > 0$, $L_q^0 = S$, and $L_q^n = S \oplus S$ for every $n \le -1$. Write $\sigma : S \oplus S \to S \oplus S$ for the square-zero shift $\sigma(s_1, s_2) = (0, s_1)$, so $\sigma^2 = 0$. Set:
+\begin{itemize}
+\item $d_{L_q}^n = \sigma : L_q^n \to L_q^{n+1}$ for $n \le -2$, and $d_{L_q}^n = 0$ for $n \ge -1$;
+\item $(a_1, a_2) \cdot v = a_1 v + a_2 \sigma(v)$ for $v \in L_q^n$ with $n \le -1$, and $(a_1, a_2) \cdot s = a_1 s$ for $s \in L_q^0$ (so $u$ acts by $\sigma$ in degrees $\le -1$ and by $0$ in degree $0$);
+\item $y \cdot (s_1, s_2) = s_1 \in L_q^0$ when $n = -q$, $y \cdot (s_1, s_2) = \sigma(s_1, s_2) = (0, s_1) \in L_q^{n+q}$ when $n \le -q - 1$ and $(q - 1) \mid (-n - 1)$, and $y \cdot v = 0$ in all remaining degrees.
+\end{itemize}
+
+Since $\sigma^2 = 0$ and the composition of $y$ with $\sigma$ on either side vanishes (in degree $-q$, $\mathrm{fst}(\sigma(v)) = 0$, while $u$ acts by $0$ on $L_q^0$; and $y^2$ acts by $0$ because $y(L_q^{-q}) \subseteq L_q^0$ where $y$ vanishes and $y(L_q^n) \subseteq \mathrm{im}(\sigma)$ for $n < -q$), $L_q$ satisfies $d^2 = 0$, unital associativity over $B_q$, and the graded Leibniz rule~\eqref{eq:2}. By definition, $L_q$ is bounded above at $0$ and degreewise finite-free of rank $\le 2$. For cohomology: when $n \le -2$, $\ker(d_{L_q}^n) = \ker(\sigma) = 0 \oplus S = \mathrm{im}(\sigma) = \mathrm{im}(d_{L_q}^{n-1})$, so $H^n(L_q) = 0$; at $n = -1$, $Z^{-1}(L_q) = S \oplus S$ and $B^{-1}(L_q) = \mathrm{im}(\sigma) = 0 \oplus S$, so projection onto the first coordinate induces $H^{-1}(L_q) \cong_S S$; at $n = 0$, $Z^0(L_q) = S$ and $B^0(L_q) = 0$ (as $d_{L_q}^{-1} = 0$), so $H^0(L_q) \cong_S S$ with nonzero generator $\eta_0 = [1] \neq 0$.
+
+Finally, apply Theorems 3.2 and 3.3 in the parameter regime $p = 0$, $q \ge 2$, with cocycles $x = u \in B_q^0$ and $y \in B_q^q$ satisfying~\eqref{eq:10}. If $N$ has $N^n = 0$ for all $n < n_0$ and $L_q \simeq_{\mathrm{D}(B_q)} N$, choose $r = \max(2, \max(0, -n_0) + 2)$, so $r \ge \max(1, \max(0, -n_0) + 1)$ and $r(0 + 1) = r \ge 2$. On $L_q$, set $z = (1, 0) \in Z^{-1}(L_q)$, $\alpha_k = (1, 0) \in L_q^{-k - 2}$ for $0 \le k < r(q - 1)$, and $\beta_j = (1, 0) \in L_q^{n_{r,j}}$ for $0 \le j < r - 1$, where $n_{r,j} = -r(q - 1) + (j + 1)(q - 1) - 1 = -(r - j - 1)(q - 1) - 1 \le -q \le -2$. Every chain equation holds:
+\begin{itemize}
+\item $d(\alpha_0) = (0, 1) = u \cdot z$ in $L_q^{-1}$, and $d(\alpha_{k+1}) = (0, 1) = u \cdot \alpha_k$ in $L_q^{-k - 2}$;
+\item $n_{r,0} + 1 = q + m_{r(q - 1) - 1} = -(r - 1)(q - 1) \le -1$ and $(q - 1) \mid r(q - 1) = -m_{r(q - 1) - 1} - 1$, so $d(\beta_0) = (0, 1) = y \cdot \alpha_{r(q - 1) - 1}$;
+\item for $0 \le j < r - 2$, $n_{r,j+1} + 1 = q + n_{r,j} \le -1$ and $(q - 1) \mid (r - j - 1)(q - 1) = -n_{r,j} - 1$, so $d(\beta_{j+1}) = (0, 1) = y \cdot \beta_j$;
+\item at $j = r - 2$, $n_{r, r - 2} = -(q - 1) - 1 = -q$, so $y \cdot \beta_{r - 2} = y \cdot (1, 0) = 1 \in Z^0(L_q)$, representing $\eta_0 = [1] \neq 0$.
+\end{itemize}
+
+Transporting along $L_q \simeq_{\mathrm{D}(B_q)} N$ via Theorem 3.2 produces a defining Massey chain on $N$ for $(0, q, u, y, r, \xi_N, \eta_N)$ with $\eta_N \neq 0$, contradicting Theorem 3.3.
+\end{proof}
+
+\subsection{Failure of bounded free models over non-regular local Noetherian rings}
+
+\begin{theorem}[{Sharpness of base-ring regularity; \leandecl{non\allowbreak regular\string_\allowbreak local\string_\allowbreak base\string_\allowbreak no\string_\allowbreak bounded\string_\allowbreak free\string_\allowbreak model}{8718}}]
+For every field $K$, let $R = K[X] / (X^2)$ be the ring of dual numbers with $u = \overline{X} \in R$, and let $A$ be $R$ viewed as a cohomological differential graded $R$-algebra supported in $[0, 0]$ ($A^0 = R$, $d_A = 0$, connected, bounded, degreewise finite-free, strictly graded-commutative). Then $R$ is a commutative local Noetherian ring that is not regular local, and the periodic complex $P$ defined by $P^n = R$ for $n \le 0$, $P^n = 0$ for $n > 0$, and $d_P^n(r) = u r$ for $n \le -1$ is a bounded-above, degreewise finite-free (rank $\le 1$) left differential graded $A$-module with $H^n(P) = 0$ for all $n \neq 0$ and $H^0(P) \cong_R R / u R \neq 0$ such that:
+\begin{enumerate}
+\item there exists a bounded left differential graded $A$-module $N_0$ supported in $[0, 0]$ with $P \simeq_{\mathrm{D}(A)} N_0$;
+\item there exists no bounded degreewise $R$-projective (and in particular no bounded degreewise $R$-free) left differential graded $A$-module $N$ with $P \simeq_{\mathrm{D}(A)} N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every element of $R = K[X] / (X^2)$ is uniquely of the form $c_0 + c_1 u$ with $c_0, c_1 \in K$, where $u \neq 0$ and $u^2 = 0$. One has $u(c_0 + c_1 u) = c_0 u$, which equals $0$ if and only if $c_0 = 0$, that is, if and only if $c_0 + c_1 u \in u R$. Thus $\mathrm{Ann}_R(u) = u R$. This property extends to every projective $R$-module $Q$:
+
+\[
+\{x \in Q : u x = 0\} = u Q.
+\]
+
+Indeed, on any free module $F = R^{(J)}$, $u x = 0$ holds coordinatewise, giving $x_j = u y_j$ (with $y_j = 0$ when $x_j = 0$, preserving finite support) and $x = u y$; for a general projective module $Q$, embed $Q$ as a direct summand of a free module $F$ via $\iota : Q \hookrightarrow F$ and $\rho : F \twoheadrightarrow Q$ ($\rho \circ \iota = \mathrm{id}_Q$), so $u x = 0$ implies $u \iota(x) = 0$, hence $\iota(x) = u y$ for some $y \in F$, and $x = \rho(u y) = u \rho(y) \in u Q$.
+
+The ring $R$ is Noetherian (as a quotient of $K[X]$) and local (if $f \in K[X]$ has $f(0) = 0$ then $\overline{f} \in u R$ has $\overline{f}^2 = 0$ and $1 - \overline{f}$ is a unit with inverse $1 + \overline{f}$, while if $c = f(0) \neq 0$ then $\overline{f} = c(1 + v)$ with $v^2 = 0$ is a unit), with maximal ideal $\mathfrak{m}_R = u R$. It is not regular local: by Theorem 5.2 every regular local ring is an integral domain, whereas $u \neq 0$ and $u^2 = 0$ in $R$ (equivalently, $\dim(R) = 0 < 1 = \mu_R(\mathfrak{m}_R)$).
+
+Since $u^2 = 0$, $P$ satisfies $d_P^2 = 0$, is bounded above at $0$ and degreewise rank-$\le 1$ $R$-free, and for every $n < 0$ has $Z^n(P) = \mathrm{Ann}_R(u) = u R = B^n(P)$, so $H^n(P) = 0$ for all $n \neq 0$. At $n = 0$, $Z^0(P) = R$ and $B^0(P) = u R$, so $H^0(P) = R / u R$ has nonzero class $c_P = [1] \neq 0$ (as $1 \notin u R$, since $u \cdot 1 = u \neq 0$) and satisfies $u \cdot c = 0$ for every $c \in H^0(P)$. Assertion 1 is immediate from Theorem 4.1 with $a = b = 0$.
+
+For assertion 2, suppose for contradiction that $N$ is a degreewise $R$-projective left differential graded $A$-module supported in $[n_0, n_1]$ with $P \simeq_{\mathrm{D}(A)} N$. By Corollary 2.2, there exist $R$-linear isomorphisms $e_n : H^n(P) \xrightarrow{\sim} H^n(N)$ for all $n \in \mathbb{Z}$. Hence $H^n(N) = 0$ for all $n \neq 0$, $c_N = e_0(c_P) \in H^0(N)$ is nonzero, and $u \cdot c = e_0(u \cdot e_0^{-1}(c)) = 0$ for every $c \in H^0(N)$. Represent $c_N = [z]$ with $z \in Z^0(N)$.
+
+\emph{Downward step (showing $z \in u N^0 + B^0(N)$).} Prove by downward induction from $n = n_0$ (that is, induction on $K \ge \max(0, n - n_0 + 1)$ for $n \le 0$) that for every $w \in N^{n-1}$ with $d_N^{n-1}(u w) = 0$, there exists $v \in N^{n-1}$ with $d_N^{n-1}(w) = u d_N^{n-1}(v)$. If $n - 1 < n_0$, then $w = 0$ and $v = 0$ works. Otherwise, since $n - 1 < 0$ and $H^{n-1}(N) = 0$, $u w = d_N^{n-2}(w_1)$ for some $w_1 \in N^{n-2}$; then $d_N^{n-2}(u w_1) = u(u w) = u^2 w = 0$, so by the induction hypothesis at $n - 1$ there exists $v_1 \in N^{n-2}$ with $d_N^{n-2}(w_1) = u d_N^{n-2}(v_1)$. Thus $u(w - d_N^{n-2}(v_1)) = 0$ in the projective module $N^{n-1}$; by the projective annihilator identity, $w - d_N^{n-2}(v_1) = u v$ for some $v \in N^{n-1}$, and applying $d_N^{n-1}$ gives $d_N^{n-1}(w) = u d_N^{n-1}(v)$. Now since $[u z] = u c_N = 0$ in $H^0(N)$, write $u z = d_N^{-1}(w_0)$ with $w_0 \in N^{-1}$; then $d_N^{-1}(u w_0) = u^2 z = 0$, so the claim at $n = 0$ yields $v_1 \in N^{-1}$ with $u z = d_N^{-1}(w_0) = u d_N^{-1}(v_1)$. Hence $u(z - d_N^{-1}(v_1)) = 0$ in the projective module $N^0$, and the projective annihilator identity supplies $v_0 \in N^0$ with $z - d_N^{-1}(v_1) = u v_0$.
+
+\emph{Upward step (replacing $v_0$ by a cocycle).} Prove by downward induction on $m \ge 0$ (that is, induction on $K \ge \max(0, n_1 - m + 1)$) that for every $y \in N^m$ with $u d_N^m(y) = 0$, there exists $y' \in Z^m(N)$ with $u y' = u y$. If $m + 1 > n_1$, then $N^{m+1} = 0$, so $d_N^m(y) = 0$ and $y' = y$ works. Otherwise, by the projective annihilator identity on the projective module $N^{m+1}$, write $d_N^m(y) = u t$ with $t \in N^{m+1}$. Then $u d_N^{m+1}(t) = d_N^{m+1}(u t) = d_N^{m+1}(d_N^m(y)) = 0$, so by the induction hypothesis at $m + 1$ there exists $t' \in Z^{m+1}(N)$ with $u t' = u t = d_N^m(y)$. Since $m + 1 > 0$, $H^{m+1}(N) = 0$, so $t' = d_N^m(x_0)$ for some $x_0 \in N^m$. Setting $y' = y - u x_0 \in N^m$, one has $d_N^m(y') = d_N^m(y) - u t' = 0$ and $u y' = u y - u^2 x_0 = u y$.
+
+Applying the upward step at $m = 0$ to $v_0$ (using $u d_N^0(v_0) = d_N^0(u v_0) = d_N^0(z - d_N^{-1}(v_1)) = 0$) produces $v'_0 \in Z^0(N)$ with $u v'_0 = u v_0 = z - d_N^{-1}(v_1)$. Passing to $H^0(N)$ gives $c_N = [z] = [u v'_0] = u [v'_0] = 0$, contradicting $c_N \neq 0$. Since every free module is projective, the nonexistence of a bounded degreewise $R$-free model follows immediately.
+\end{proof}
+
+\section{Exact Support-Interval Classifications and Higher-Dimensional Realization}
+
+Combining the negative theorems of Sections 3 and 6 with the positive truncation theorems of Sections 4 and 5 yields exact necessary and sufficient conditions on the degree-support interval $[-p, q]$ ($p, q \ge 0$), both with and without connectivity.
+
+\begin{theorem}[{Exact support-interval classification over every regular local ring; \leandecl{support\string_\allowbreak inter\allowbreak val\string_\allowbreak bounded\string_\allowbreak derived\allowbreak Model\string_\allowbreak iff}{8980}}]
+Let $S$ be any commutative regular local Noetherian ring and let $p, q \ge 0$ be integers. Every connected, degreewise $S$-free, graded-commutative cohomological differential graded $S$-algebra $A$ supported in $[-p, q]$ has the property that every bounded-above degreewise $S$-free left differential graded $A$-module $M$ with bounded cohomology admits a bounded left differential graded $A$-module $N$ with $M \simeq_{\mathrm{D}(A)} N$ if and only if $p = 0$ or $q \le 1$. (Moreover, when $p = 0$ or $q = 0$, $N$ can always be chosen degreewise $S$-free by Corollaries 5.4 and 5.6.)
+\end{theorem}
+
+\begin{proof}
+If the bounded-model property holds on $[-p, q]$ and neither $p = 0$ nor $q \le 1$, then $p \ge 1$ and $q \ge 2$, and applying the hypothesis to $(A_{p,q}, M_{p,q})$ from Proposition 3.4 contradicts Theorem 3.5 (as $S$ is nontrivial and every bounded module is bounded below). Conversely, if $p = 0$, apply Corollary 5.4; if $q \le 1$, then $A^i = 0$ for all $i \ge 2$, and Theorem 4.2 supplies a bounded model $N$ (via a surjective quasi-isomorphism $M \twoheadrightarrow N$).
+\end{proof}
+
+\begin{corollary}[{Exact support-interval classification over every field; \leandecl{field\string_\allowbreak support\string_\allowbreak inter\allowbreak val\string_\allowbreak bounded\string_\allowbreak derived\allowbreak Model\string_\allowbreak iff}{9021}}]
+Let $K$ be any field and let $p, q \ge 0$ be integers. The following statements are equivalent:
+\begin{enumerate}
+\item $p = 0$ or $q \le 1$.
+\item For every connected (not necessarily commutative) cohomological differential graded $K$-algebra $A$ supported in $[-p, q]$ and every bounded-above left differential graded $A$-module $M$ with bounded cohomology, there exists a bounded degreewise $K$-free left differential graded $A$-module $N$ with $M \simeq_{\mathrm{D}(A)} N$.
+\item For each connected, degreewise $K$-free, graded-commutative cohomological differential graded $K$-algebra $A$ supported in $[-p, q]$ and every bounded-above left differential graded $A$-module $M$ with bounded cohomology, there exists a bounded left differential graded $A$-module $N$ with $M \simeq_{\mathrm{D}(A)} N$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Since $\mathrm{gldim}(K) = 0$ and every $K$-vector space is free, implication (1) $\implies$ (2) follows from Theorem 5.3 (with $g = 0$) when $p = 0$ and from Theorem 4.2 when $q \le 1$. Implication (2) $\implies$ (3) is immediate, and (3) $\implies$ (1) follows from Theorem 7.1 applied to the regular local ring $S = K$.
+\end{proof}
+
+\begin{theorem}[{Exact support-interval classification without connectivity; \leandecl{un\allowbreak connected\string_\allowbreak support\string_\allowbreak inter\allowbreak val\string_\allowbreak bounded\string_\allowbreak derived\allowbreak Model\string_\allowbreak iff}{9065}}]
+Let $S$ be any nontrivial commutative ring and let $p, q \ge 0$ be integers. The following statements are equivalent:
+\begin{enumerate}
+\item $q \le 1$.
+\item For every (not necessarily commutative or connected) cohomological differential graded $S$-algebra $A$ supported in $[-p, q]$ and every (possibly two-sided-unbounded) left differential graded $A$-module $M$ with bounded cohomology, there exists a bounded left differential graded $A$-module $N$ with $M \simeq_{\mathrm{D}(A)} N$.
+\item For every degreewise $S$-free, graded-commutative cohomological differential graded $S$-algebra $A$ supported in $[-p, q]$ and every bounded-above degreewise $S$-free left differential graded $A$-module $M$ with bounded cohomology, there exists a bounded left differential graded $A$-module $N$ with $M \simeq_{\mathrm{D}(A)} N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Implication (1) $\implies$ (2) follows from Theorem 4.3, since $A$ supported in $[-p, q]$ with $q \le 1$ satisfies $A^i = 0$ for all $i \ge 2$. Implication (2) $\implies$ (3) is trivial. For (3) $\implies$ (1), if $q \ge 2$, the pair $(B_q, L_q)$ of Theorem 6.1 has $B_q$ supported in $[0, q] \subseteq [-p, q]$, degreewise $S$-free, and graded-commutative, and $L_q$ bounded above, degreewise $S$-free, and cohomologically bounded, with no bounded-below derived model, contradicting (3).
+\end{proof}
+
+\begin{proposition}[{Realization of regular local rings of every finite Krull dimension; \leandecl{exists\string_\allowbreak regular\allowbreak LocalRing\string_\allowbreak of\string_\allowbreak krullDim}{9101}}]
+For every field $K$ and every integer $d \ge 0$, there exists a commutative regular local Noetherian ring $(S_d, \mathfrak{m}_d)$ satisfying $\dim(S_d) = d$, $\mu_{S_d}(\mathfrak{m}_d) = d$, and $\mathrm{gldim}(S_d) \le d$.
+\end{proposition}
+
+\begin{proof}
+Induct on $d$. For $d = 0$, take $S_0 = K$, which is regular local with $\mathfrak{m}_0 = 0$, $\dim(K) = 0$, $\mu_K(0) = 0$, and $\mathrm{gldim}(K) = 0$. Given $(S_d, \mathfrak{m}_d)$ with residue field $k = S_d / \mathfrak{m}_d$, consider the surjective evaluation homomorphism $\mathrm{ev}_0 : S_d[X] \twoheadrightarrow k$ reducing coefficients modulo $\mathfrak{m}_d$ and sending $X \mapsto 0$. Its kernel $P = \ker(\mathrm{ev}_0) = \mathfrak{m}_d S_d[X] + (X)$ is a maximal (hence prime) ideal of the Noetherian polynomial ring $S_d[X]$ satisfying $P \cap S_d = \mathfrak{m}_d$ and $P / \mathfrak{m}_d S_d[X] = (\overline{X})$ in $k[X]$. Localizing gives $S_{d+1} = S_d[X]_P$, a commutative regular local Noetherian ring with maximal ideal $\mathfrak{m}_{d+1} = P S_{d+1}$ (generated by $d$ generators of $\mathfrak{m}_d$ together with $X$). Furthermore, in the polynomial ring $S_d[X]$ over the Noetherian ring $S_d$, the extended prime $\mathfrak{m}_d S_d[X]$ has height $\mathrm{ht}(\mathfrak{m}_d) = d$ and is strictly contained in $P$ (as $X \in P \setminus \mathfrak{m}_d S_d[X]$), while $S_d[X] / \mathfrak{m}_d S_d[X] \cong k[X]$ has Krull dimension $1$, so $\dim(S_{d+1}) = \mathrm{ht}(P) = d + 1$, whence $\mu_{S_{d+1}}(\mathfrak{m}_{d+1}) = \dim(S_{d+1}) = d + 1$ by regularity, and $\mathrm{gldim}(S_{d+1}) \le d + 1$ by Theorem 5.2.
+\end{proof}
+
+\begin{thebibliography}{13}
+
+\bibitem{Aus55}
+M.~Auslander, \emph{On the dimension of modules and algebras (III). Global
+dimension}, Nagoya Math.\ J.\ \textbf{9} (1955), 67--77.
+\url{https://doi.org/10.1017/S0027763000023291}
+
+\bibitem{AB57}
+M.~Auslander and D.~A.~Buchsbaum, \emph{Homological dimension in local rings},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{85} (1957), 390--405.
+\url{https://doi.org/10.1090/S0002-9947-1957-0086822-7}
+
+\bibitem{Avr98}
+L.~L.~Avramov, \emph{Infinite free resolutions}, in \emph{Six Lectures on
+Commutative Algebra} (Bellaterra, 1996), Progr.\ Math., vol.~166,
+Birkh\"auser, Basel, 1998, pp.~1--118.
+\url{https://doi.org/10.1007/978-3-0346-0329-4_1}
+
+\bibitem{Han10}
+Hanno, \emph{For which dg-algebras is a dg-module with bounded cohomology
+quasi-isomorphic to a bounded dg-module}, MathOverflow question 50236 (2010),
+with comments by Tom Goodwillie and Hanno.
+\url{https://mathoverflow.net/questions/50236}
+
+\bibitem{Kap58}
+I.~Kaplansky, \emph{Projective modules}, Ann.\ of Math.\ (2) \textbf{68}
+(1958), no.~2, 372--377. \url{https://doi.org/10.2307/1970252}
+
+\bibitem{Kel94}
+B.~Keller, \emph{Deriving DG categories}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\
+(4) \textbf{27} (1994), no.~1, 63--102.
+\url{https://doi.org/10.24033/asens.1689}
+
+\bibitem{Kra22}
+H.~Krause, \emph{Homological Theory of Representations}, Cambridge Stud.\ Adv.\
+Math., vol.~195, Cambridge Univ.\ Press, Cambridge, 2022.
+\url{https://doi.org/10.1017/9781108979108}
+
+\bibitem{May69}
+J.~P.~May, \emph{Matric Massey products}, J.\ Algebra \textbf{12} (1969),
+533--568. \url{https://doi.org/10.1016/0021-8693(69)90027-1}
+
+\bibitem{Min21}
+H.~Minamoto, \emph{Resolutions and homological dimensions of DG-modules},
+Israel J.\ Math.\ \textbf{245} (2021), 409--454.
+\url{https://doi.org/10.1007/s11856-021-2230-1}
+
+\bibitem{Sch18}
+O.~M.~Schn\"urer, \emph{Six operations on dg enhancements of derived categories
+of sheaves}, Selecta Math.\ (N.S.) \textbf{24} (2018), 1805--1911.
+\url{https://doi.org/10.1007/s00029-018-0392-4}
+
+\bibitem{Sta26}
+The Stacks Project Authors, \emph{The Stacks Project}, 2026.
+\url{https://stacks.math.columbia.edu}
+
+\bibitem{Wei94}
+C.~A.~Weibel, \emph{An Introduction to Homological Algebra}, Cambridge Stud.\
+Adv.\ Math., vol.~38, Cambridge Univ.\ Press, Cambridge, 1994.
+\url{https://doi.org/10.1017/CBO9781139644136}
+
+\bibitem{Yek20}
+A.~Yekutieli, \emph{Derived Categories}, Cambridge Stud.\ Adv.\ Math.,
+vol.~183, Cambridge Univ.\ Press, Cambridge, 2020.
+\url{https://doi.org/10.1017/9781108292825}
+
+\end{thebibliography}
+
+\end{document}

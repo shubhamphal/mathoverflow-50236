@@ -1,0 +1,388 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-50236"
+  description: >-
+    Lean 4 formalization resolving MathOverflow question 50236 ("For which dg-algebras is a
+    dg-module with bounded cohomology quasi-isomorphic to a bounded dg-module?", posed by Hanno,
+    with cohomological grading and commutativity clarified with Tom Goodwillie): equivalence of
+    finite quasi-isomorphism zigzags and Verdier roof isomorphisms in D(A) = K(A)[Qis^(-1)];
+    universal disproof over every commutative regular local Noetherian ring S (and every nontrivial
+    commutative ring) for all p >= 1 and q >= 2 via a total-rank-3 connected strictly
+    graded-commutative dg-algebra A_{p,q} on [-p, q], bounded-above degreewise finite-free
+    shared-ladder module M_{p,q} (rank <= 3 for q = 2, <= 2 for q >= 3) with cohomology in {-1, 0},
+    and single-valued quasi-isomorphism-invariant higher bidegree Massey operations; canonical
+    degree-one truncations in [a - 1, D] and [a - 1, b + 2] for arbitrary (noncommutative,
+    non-connected, two-sided-unbounded) pairs with A^(>=2) = 0; full arbitrary-rank Kaplansky
+    theorem, Auslander-Buchsbaum-Serre global dimension theorem, and bounded degreewise S-free
+    models in [a - g, D] for connected A^(>=0) and arbitrary A^(<=0); sharpness of connectivity
+    (q >= 2) and regularity (K[X]/(X^2)); and exact support-interval classifications (p = 0 or
+    q <= 1 for connected, q <= 1 without connectivity) plus Krull-dimension-d realization.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv:
+    - "math.AC"
+    - "math.KT"
+    - "math.RA"
+  msc2020:
+    - "13D02"
+    - "13D09"
+    - "13H05"
+    - "16E45"
+    - "18G35"
+
+sources:
+  - id: "proof-paper"
+    type: "original-proof"
+    title: "Bounded Derived Models for Differential Graded Modules with Bounded Cohomology"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    location: "paper/mathoverflow_50236.pdf"
+    relationship: "other"
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+    note: >-
+      Complete 29-page proof and exposition included in paper/mathoverflow_50236.tex and
+      paper/mathoverflow_50236.pdf with line-anchored correspondence to Mathoverflow50236.lean.
+  - id: "mathoverflow-50236"
+    type: "other"
+    title: "For which dg-algebras is a dg-module with bounded cohomology quasi-isomorphic to a bounded dg-module?"
+    authors:
+      - "Hanno"
+    location: "https://mathoverflow.net/questions/50236"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      MathOverflow question 50236 (asked December 23, 2010, edited December 28, 2010), with
+      cohomological grading and commutativity conventions clarified in comments by Tom Goodwillie
+      and Hanno, posing the existence and support classification problem for bounded and bounded
+      degreewise S-free derived models of bounded-above dg-A-modules with bounded cohomology over
+      commutative regular local Noetherian base rings S.
+  - id: "https://doi.org/10.1017/S0027763000023291"
+    type: "article"
+    title: "On the dimension of modules and algebras (III). Global dimension"
+    authors:
+      - "M. Auslander"
+    location: "https://doi.org/10.1017/S0027763000023291"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Nagoya Mathematical Journal 9 (1955), 67-77: transfinite filtration and cyclic-module
+      reduction for global dimension used in Section 5.1.
+  - id: "https://doi.org/10.1090/S0002-9947-1957-0086822-7"
+    type: "article"
+    title: "Homological dimension in local rings"
+    authors:
+      - "M. Auslander"
+      - "D. A. Buchsbaum"
+    location: "https://doi.org/10.1090/S0002-9947-1957-0086822-7"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Transactions of the American Mathematical Society 85 (1957), 390-405: finite global dimension
+      of commutative regular local Noetherian rings formalized in Theorem 5.2.
+  - id: "https://doi.org/10.1007/978-3-0346-0329-4_1"
+    type: "book"
+    title: "Infinite free resolutions"
+    authors:
+      - "L. L. Avramov"
+    location: "https://doi.org/10.1007/978-3-0346-0329-4_1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      In Six Lectures on Commutative Algebra (Bellaterra, 1996), Progress in Mathematics 166,
+      Birkhauser, Basel, 1998, 1-118: infinite free resolutions over singular local rings (cf.
+      Theorem 6.2).
+  - id: "https://doi.org/10.2307/1970252"
+    type: "article"
+    title: "Projective modules"
+    authors:
+      - "I. Kaplansky"
+    location: "https://doi.org/10.2307/1970252"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Annals of Mathematics (2) 68 (1958), no. 2, 372-377: freeness of projective modules of
+      arbitrary cardinality over local rings formalized in Theorem 5.1.
+  - id: "https://doi.org/10.24033/asens.1689"
+    type: "article"
+    title: "Deriving DG categories"
+    authors:
+      - "B. Keller"
+    location: "https://doi.org/10.24033/asens.1689"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Annales Scientifiques de l'Ecole Normale Superieure (4) 27 (1994), no. 1, 63-102: background
+      on derived categories of differential graded algebras and modules.
+  - id: "https://doi.org/10.1016/0021-8693(69)90027-1"
+    type: "article"
+    title: "Matric Massey products"
+    authors:
+      - "J. P. May"
+    location: "https://doi.org/10.1016/0021-8693(69)90027-1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Journal of Algebra 12 (1969), 533-568: background on higher Massey operations motivating the
+      single-valued bidegree Massey chains of Section 3.
+  - id: "https://doi.org/10.1007/s11856-021-2230-1"
+    type: "article"
+    title: "Resolutions and homological dimensions of DG-modules"
+    authors:
+      - "H. Minamoto"
+    location: "https://doi.org/10.1007/s11856-021-2230-1"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Israel Journal of Mathematics 245 (2021), 409-454: background on smart truncations and
+      resolutions of differential graded modules.
+  - id: "https://doi.org/10.1007/s00029-018-0392-4"
+    type: "article"
+    title: "Six operations on dg enhancements of derived categories of sheaves"
+    authors:
+      - "O. M. Schnurer"
+    location: "https://doi.org/10.1007/s00029-018-0392-4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Selecta Mathematica (N.S.) 24 (2018), 1805-1911: background on truncations for differential
+      graded algebras and modules.
+  - id: "https://doi.org/10.1017/9781108292825"
+    type: "book"
+    title: "Derived Categories"
+    authors:
+      - "A. Yekutieli"
+    location: "https://doi.org/10.1017/9781108292825"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cambridge Studies in Advanced Mathematics 183, Cambridge University Press, 2020: background
+      on derived categories of differential graded modules and canonical truncations.
+
+status:
+  scope: >-
+    Complete sorry-free formalization resolving MathOverflow question 50236 over every commutative
+    regular local Noetherian base ring S and classifying bounded derived models across degree-support
+    intervals [-p, q]: Verdier roof equivalence in D(A) = K(A)[Qis^(-1)], universal finite-free
+    counterexample (A_{p,q}, M_{p,q}) and single-valued higher bidegree Massey obstruction for all
+    p >= 1 and q >= 2, canonical q = 0 and q <= 1 truncations in [a, b], [a - 1, D], and
+    [a - 1, b + 2], arbitrary-rank Kaplansky freeness and Auslander-Buchsbaum-Serre global
+    dimension theorems with bounded degreewise S-free models in [a - g, D] for connected A^(>=0) and
+    arbitrary A^(<=0), sharpness of connectivity (q >= 2) and regularity (K[X]/(X^2)), exact
+    support-interval classifications with and without connectivity, and Krull-dimension-d regular
+    local ring realization.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization,
+        independent kernel and comparator verification, and companion AMS LaTeX paper authoring.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: >-
+        Problem sourced from MathOverflow question 50236 ("For which dg-algebras is a dg-module with
+        bounded cohomology quasi-isomorphic to a bounded dg-module?") by Hanno, with comments by Tom
+        Goodwillie and Hanno; formalized from first principles on top of Mathlib without sorry,
+        native_decide, heartbeat overrides, or custom axioms, and audited independently.
+  notes: >-
+    Human author directed problem selection, prior-art verification, and submission review; Gemini
+    agents developed the proofs and Lean 4 formalization in Mathoverflow50236.lean and prepared
+    paper/mathoverflow_50236.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Independently verified on Lean v4.35.0-rc2 with warningAsError, full Mathlib standard linter
+    set, leanchecker external kernel replay, and official comparator check against standalone
+    Challenge.lean; all 21 challenge theorems (and all 65 public theorems in Mathoverflow50236) use
+    no axioms beyond propext, Classical.choice, and Quot.sound.
+
+fidelity:
+  divergences: >-
+    Homogeneous degree equalities in Z-graded dg-algebras and dg-modules (such as 0 + n = n,
+    (i + j) + k = i + (j + k), and (n - 1) + 1 = n) are carried explicitly via castPart and
+    castLinear. Degree-zero connectivity (DGAlgebra.HasScalarDegreeZero) is stated as surjectivity
+    of the unit map S -> A^0 (s |-> s * 1_A), which coincides with A^0 = S * 1_A ~= S whenever A is
+    nonzero and degreewise S-free while avoiding redundant hypotheses in the positive theorems.
+    Challenge.lean exports the 21 main structural, disproof, truncation, global-dimension,
+    sharpness, and classification theorems across Sections 2-7; the explicit construction theorems
+    for biGenDGAlg, MasseyRel, and ladderDGMod are additionally proved and exported in
+    Mathoverflow50236.lean.
+
+alignment:
+  definitions:
+    - source: "Section 2.1 (Cohomological differential graded S-algebra)"
+      lean: "Mathoverflow50236.DGAlgebra"
+      module: "Mathoverflow50236"
+      note: "Z-graded S-module family with d^2 = 0, unital associative multiplication, and graded Leibniz rule."
+    - source: "Section 2.1 (Strict graded-commutativity of A)"
+      lean: "Mathoverflow50236.DGAlgebra.IsGradedCommutative"
+      module: "Mathoverflow50236"
+      note: "b * a = (-1)^(|i||j|) a * b on homogeneous parts plus a^2 = 0 in all odd degrees."
+    - source: "Section 2.1 (Degree-zero connectivity A^0 = S * 1_A)"
+      lean: "Mathoverflow50236.DGAlgebra.HasScalarDegreeZero"
+      module: "Mathoverflow50236"
+      note: "Surjectivity of scalar multiplication S -> A^0, s |-> s * A.one."
+    - source: "Section 2.1 (Left cohomological differential graded A-module)"
+      lean: "Mathoverflow50236.DGModule"
+      module: "Mathoverflow50236"
+      note: "Z-graded S-module family with d^2 = 0, unital associative A-action, and graded Leibniz rule."
+    - source: "Section 2.1 (Degree-n cohomology module H^n(M))"
+      lean: "Mathoverflow50236.DGModule.cohomology"
+      module: "Mathoverflow50236"
+      note: "Quotient S-module Z^n(M) / B^n(M) of cocycles modulo coboundaries."
+    - source: "Section 2.1 (Strict morphism and quasi-isomorphism of dg-A-modules)"
+      lean: "Mathoverflow50236.DGHom.IsQuasiIso"
+      module: "Mathoverflow50236"
+      note: "Bijectivity of the induced map H^n(phi) : H^n(M) -> H^n(N) for every integer n."
+    - source: "Section 1.2 and Section 2.1 (Derived-category isomorphism M ~=_{D(A)} N)"
+      lean: "Mathoverflow50236.DerivedIso"
+      module: "Mathoverflow50236"
+      note: "Equivalence closure Relation.EqvGen of existence of a quasi-isomorphism X -> Y."
+    - source: "Section 2.2 (Graded A-linear cochain homotopy)"
+      lean: "Mathoverflow50236.DGHomotopy"
+      module: "Mathoverflow50236"
+      note: "Degree-(-1) Koszul-signed A-linear cochain homotopy witnessing phi - psi = d h + h d."
+    - source: "Section 2.2 (Right Verdier roof localization isomorphism)"
+      lean: "Mathoverflow50236.VerdierIso"
+      module: "Mathoverflow50236"
+      note: "Mutually inverse right Verdier roofs in K(A)[Qis^(-1)] modulo VerdierRoofEq."
+    - source: "Section 3.1 (Trivial-extension dg-S-algebra A_{p,q} and bidegree Massey relation)"
+      lean: "Mathoverflow50236.MasseyRel"
+      module: "Mathoverflow50236"
+      note: "Existence of a defining bidegree Massey chain of scale r on a dg-module over biGenDGAlg."
+    - source: "Section 3.3 (Shared-ladder counterexample dg-module M_{p,q})"
+      lean: "Mathoverflow50236.ladderDGMod"
+      module: "Mathoverflow50236"
+      note: "Bounded-above degreewise finite-free module over A_{p,q} of rank <= 3 (<= 2 for q >= 3)."
+    - source: "Section 5.1 (Inductive projective dimension and global dimension bounds)"
+      lean: "Mathoverflow50236.HasGlobalDimLE"
+      module: "Mathoverflow50236"
+      note: "All S-modules (finitely or infinitely generated) satisfy HasProjDimLE S M g."
+  statements:
+    - source: "Section 2.2 (Homotopic morphisms induce equal cohomology maps)"
+      lean: "Mathoverflow50236.DGHomotopic.cohomologyMap_eq"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Coincidence H^n(phi) = H^n(psi) for homotopic dg-A-module morphisms phi, psi : M -> N."
+    - source: "Theorem 2.1 (Verdier localization equivalence)"
+      lean: "Mathoverflow50236.derivedIso_iff_verdierIso"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Exact equivalence DerivedIso M N <-> VerdierIso M N in K(A)[Qis^(-1)] over any CommRing."
+    - source: "Corollary 2.2 (Derived invariance of cohomology)"
+      lean: "Mathoverflow50236.derivedIso_cohomology_linearEquiv"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "DerivedIso M N induces an S-linear isomorphism H^n(M) ~= H^n(N) in every degree n."
+    - source: "Corollary 3.6 (Universal counterexample over every regular local ring)"
+      lean: "Mathoverflow50236.regularLocal_disproof_every_ring"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Connected finite-free strictly commutative A on [-2, 2] and rank-<=3 free M without bounded model."
+    - source: "Corollary 3.7 (Disproof of the bounded derived model assertion)"
+      lean: "Mathoverflow50236.not_bounded_derived_model"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Refutes universal existence of bounded derived models for MathOverflow question 50236."
+    - source: "Corollary 3.8 (Disproof of the bounded degreewise S-free derived model assertion)"
+      lean: "Mathoverflow50236.not_bounded_free_derived_model"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Refutes universal existence of bounded S-free derived models when M is degreewise S-free."
+    - source: "Theorem 4.1 (Sharp canonical truncation in [a, b] when A^(>0) = 0)"
+      lean: "Mathoverflow50236.bounded_derivedModel_of_nonpos"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Bounded derived model in [lo, hi] for any nonpositively graded A and cohomologically bounded M."
+    - source: "Theorem 4.2 (One-step surjective truncation in [a - 1, D] when A^(>=2) = 0)"
+      lean: "Mathoverflow50236.bounded_derivedModel_of_le_one_boundedAbove"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Degreewise surjective quasi-isomorphism onto N supported in [a - 1, D] whenever A^(>=2) = 0."
+    - source: "Theorem 4.3 (Two-step truncation in [a - 1, b + 2] for unbounded modules when A^(>=2) = 0)"
+      lean: "Mathoverflow50236.bounded_derivedModel_of_le_one"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Bounded derived model in [a - 1, b + 2] for arbitrary two-sided-unbounded M when A^(>=2) = 0."
+    - source: "Theorem 5.1 (Kaplansky freeness theorem for projective modules of arbitrary rank)"
+      lean: "Mathoverflow50236.kaplansky_free_of_projective_of_isLocalRing"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Every projective module of unrestricted cardinality over a commutative local ring is free."
+    - source: "Theorem 5.2 (Auslander-Buchsbaum-Serre global dimension theorem)"
+      lean: "Mathoverflow50236.auslander_buchsbaum_serre_globalDimLE"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Every commutative regular local Noetherian ring S is a domain with gldim(S) <= spanFinrank(m)."
+    - source: "Theorem 5.3 (Bounded projective and free truncation in [a - g, D] for connected A^(>=0))"
+      lean: "Mathoverflow50236.bounded_free_derivedModel_of_nonneg_connected"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Injective quasi-isomorphism from projective (free if local) N in [a - g, D] under gldim(S) <= g."
+    - source: "Corollary 5.4 (Regular local bounded free models for connected A^(>=0))"
+      lean: "Mathoverflow50236.regularLocal_bounded_free_of_nonneg_connected"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Bounded S-free (and finite-free preserving) model for connected nonnegatively graded A."
+    - source: "Theorem 5.5 (Bounded projective and free truncation in [a - g, D] for A^(<=0))"
+      lean: "Mathoverflow50236.bounded_free_derivedModel_of_nonpos_globalDim"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Surjective quasi-isomorphism to projective (free if local) N in [a - g, D] under gldim(S) <= g."
+    - source: "Corollary 5.6 (Regular local bounded free models for A^(<=0))"
+      lean: "Mathoverflow50236.regularLocal_bounded_free_of_nonpos"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Bounded S-free (and finite-free preserving) model for arbitrary nonpositively graded A."
+    - source: "Theorem 6.1 (Sharpness of degree-zero connectivity for every q >= 2)"
+      lean: "Mathoverflow50236.nonconnected_nonneg_no_boundedBelow_derivedModel"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Non-connected rank-3 B_q on [0, q] and rank-<=2 L_q with no bounded-below derived model."
+    - source: "Theorem 6.2 (Sharpness of base-ring regularity over K[X]/(X^2))"
+      lean: "Mathoverflow50236.nonregular_local_base_no_bounded_free_model"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Periodic rank-<=1 complex over R = K[X]/(X^2) with [0, 0] model but no bounded projective model."
+    - source: "Theorem 7.1 (Exact support-interval classification over every regular local ring)"
+      lean: "Mathoverflow50236.support_interval_bounded_derivedModel_iff"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Connected graded-commutative free A on [-p, q] always has bounded models iff p = 0 or q <= 1."
+    - source: "Corollary 7.2 (Exact support-interval classification over every field)"
+      lean: "Mathoverflow50236.field_support_interval_bounded_derivedModel_iff"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Both bounded K-free and bare bounded derived models exist on [-p, q] iff p = 0 or q <= 1."
+    - source: "Theorem 7.3 (Exact support-interval classification without connectivity)"
+      lean: "Mathoverflow50236.unconnected_support_interval_bounded_derivedModel_iff"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Without connectivity over nontrivial S, bounded models exist on [-p, q] iff q <= 1."
+    - source: "Proposition 7.4 (Realization of regular local rings of every finite Krull dimension)"
+      lean: "Mathoverflow50236.exists_regularLocalRing_of_krullDim"
+      module: "Mathoverflow50236"
+      status: "proved"
+      note: "Constructs regular local S of exact Krull dimension d, spanFinrank(m) = d, and gldim(S) <= d."
