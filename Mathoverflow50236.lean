@@ -5442,7 +5442,7 @@ private theorem directSum_of_wellOrder_filtration {S : Type u} [CommRing S] {M :
     exact (DFinsupp.mem_support_toFun v m).mp hm (Subtype.ext ((Submodule.mem_bot S).mp hboth))
   have hFle : ∀ i : I, F i ≤ LinearMap.range φ := fun i =>
     WellFounded.induction (C := fun x => F x ≤ LinearMap.range φ)
-      (IsWellFounded.wf (r := r)) i fun i ih => by
+      (IsWellOrder.wf (r := r)) i fun i ih => by
       rw [← hsup i]; refine sup_le (iSup_le fun j => ih j.1 j.2) fun x hx =>
         ⟨DirectSum.lof S I (fun k => ↥(P k)) i ⟨x, hx⟩, by
           dsimp only [φ]; exact DirectSum.toModule_lof (M := fun k => ↥(P k)) S i ⟨x, hx⟩⟩
@@ -5606,7 +5606,7 @@ private theorem hasProjDimLE_of_wellOrder_filtration {S : Type u} [CommRing S] {
                 rintro ⟨y, rfl⟩; exact y.2.2 hxl
               · rw [fFilter_pos _ v.1.1 hxl]
                 by_cases hxf : x.1 ∈ F i
-                · exact Finsupp.mapDomain_apply Subtype.val_injective (res v) ⟨x, hxf, hxl⟩
+                · exact Finsupp.mapDomain_apply_of_injective Subtype.val_injective _ ⟨x, hxf, hxl⟩
                 · rw [Finsupp.mapDomain_of_notMem_range]
                   · by_contra hne; exact hxf (v.2 x (Finsupp.mem_support_iff.mpr (Ne.symm hne)))
                   · rintro ⟨y, rfl⟩; exact hxf y.2.1
@@ -5654,7 +5654,7 @@ private theorem hasProjDimLE_of_wellOrder_filtration {S : Type u} [CommRing S] {
             by_cases hm0 : π v₀ = 0
             · refine ⟨⟨⟨v₀, hm0⟩, hv₀_Fi⟩, ?_⟩
               ext y
-              exact Finsupp.mapDomain_apply Subtype.val_injective w y
+              exact Finsupp.mapDomain_apply_of_injective Subtype.val_injective w y
             · let corr : X →₀ S := Finsupp.single ⟨π v₀, hm0⟩ 1
               have hv_ker : v₀ - corr ∈ Ω := by
                 change π (v₀ - corr) = 0
@@ -5676,7 +5676,7 @@ private theorem hasProjDimLE_of_wellOrder_filtration {S : Type u} [CommRing S] {
                     (Finsupp.support_single_subset (Finsupp.mem_support_iff.mpr hne))
                 exact y.2.2 ((congrArg Subtype.val hyeq).symm ▸ hπv₀_lt)
               rw [Finsupp.sub_apply, hcorr0, sub_zero]
-              exact Finsupp.mapDomain_apply Subtype.val_injective w y
+              exact Finsupp.mapDomain_apply_of_injective Subtype.val_injective w y
         exact hasProjDimLE_syzygy θ ψ inferInstance hθ_inj hψ_surj hex (hq i)
     have hΩ : HasProjDimLE S ↥Ω g := ih r G hG_mono hG_top hG_quot
     exact HasProjDimLE.succ M (X →₀ S) ↥Ω Ω.subtype π inferInstance Subtype.val_injective hπ
@@ -5800,7 +5800,7 @@ private theorem free_span_of_basis_comp.{v} {S : Type u} [CommRing S] {M J : Typ
       rw [Finsupp.sum, Finsupp.sum, AddSubmonoidClass.coe_finsetSum]; rfl
     have hm0 := b.linearIndependent (h0.trans (map_zero _).symm)
     exact sub_eq_zero.mp (Finsupp.ext fun k => by
-      rw [← Finsupp.mapDomain_apply hg (f₁ - f₂) k, hm0]; rfl)
+      rw [← Finsupp.mapDomain_apply_of_injective hg (f₁ - f₂) k, hm0]; rfl)
   refine Module.Free.of_equiv (LinearEquiv.ofBijective φN ⟨hinj, fun y => ?_⟩)
   obtain ⟨f, hf⟩ : y.1 ∈ LinearMap.range (N.subtype.comp φN) := Submodule.span_induction
     (by rintro _ ⟨k, rfl⟩; exact ⟨Finsupp.single k 1, by
@@ -6369,8 +6369,8 @@ private theorem kaplansky_free_of_countably_gen {S : Type u} [CommRing S] [IsLoc
   let rU : ULift.{u} ℕ → ULift.{u} ℕ → Prop := fun a b => a.down < b.down
   let _ : IsTrans (ULift.{u} ℕ) rU := ⟨fun _ _ _ => Nat.lt_trans⟩
   let _ : Std.Trichotomous rU :=
-    ⟨fun a b h1 h2 => ULift.ext _ _ (Nat.le_antisymm (Nat.not_lt.mp h2) (Nat.not_lt.mp h1))⟩
-  let _ : IsWellFounded (ULift.{u} ℕ) rU := ⟨InvImage.wf ULift.down wellFounded_lt⟩
+    ⟨fun a b h1 h2 => ULift.ext (Nat.le_antisymm (Nat.not_lt.mp h2) (Nat.not_lt.mp h1))⟩
+  let _ : WellFounded rU := InvImage.wf ULift.down wellFounded_lt
   have _ : IsWellOrder (ULift.{u} ℕ) rU := {}
   have htopU : (⨆ a : ULift.{u} ℕ, F a.down) = ⊤ :=
     eq_top_iff.mpr fun x _ => by
@@ -6472,10 +6472,10 @@ theorem kaplansky_free_of_projective_of_isLocalRing (S : Type u) [CommRing S] [I
     exact Set.mem_iUnion.mpr ⟨n + 1, Set.mem_biUnion hn hj⟩
   let r : P → P → Prop := WellOrderingRel
   let Sle : P → Set P := fun i =>
-    (IsWellFounded.wf (r := r)).fix
+    (IsWellOrder.wf (r := WellOrderingRel)).fix
       (fun x rec => (⋃ y : {y : P // r y x}, rec y.1 y.2) ∪ cl x) i
   have hSle_eq : ∀ i : P, Sle i = (⋃ y : {y : P // r y i}, Sle y.1) ∪ cl i := fun i =>
-    (IsWellFounded.wf (r := r)).fix_eq _ i
+    (IsWellOrder.wf (r := WellOrderingRel)).fix_eq _ i
   let Slt : P → Set P := fun i => ⋃ y : {y : P // r y i}, Sle y.1
   have hSle_mono : ∀ {a b : P}, r a b → Sle a ⊆ Sle b := fun {a b} hab x hx => by
     rw [hSle_eq b]; exact Or.inl (Set.mem_iUnion.mpr ⟨⟨a, hab⟩, hx⟩)
@@ -6485,7 +6485,7 @@ theorem kaplansky_free_of_projective_of_isLocalRing (S : Type u) [CommRing S] [I
       ∀ j ∈ (e (Finsupp.single k 1)).support, j ∈ Sle i := fun i =>
     WellFounded.induction
       (C := fun z => ∀ k ∈ Sle z, ∀ j ∈ (e (Finsupp.single k 1)).support, j ∈ Sle z)
-      (IsWellFounded.wf (r := r)) i fun x ih k hk j hj => by
+      (IsWellOrder.wf (r := WellOrderingRel)) i fun x ih k hk j hj => by
       rw [hSle_eq x] at hk ⊢
       rcases hk with hlt | hcl
       · obtain ⟨⟨y, hy⟩, hky⟩ := Set.mem_iUnion.mp hlt
@@ -6564,7 +6564,7 @@ theorem kaplansky_free_of_projective_of_isLocalRing (S : Type u) [CommRing S] [I
       have hres_lift : ∀ w : Mi, resD (liftD w) = w := fun w => by
         ext d
         rw [hres_app]
-        exact Finsupp.mapDomain_apply Subtype.val_injective w d
+        exact Finsupp.mapDomain_apply_of_injective Subtype.val_injective w d
       have hlift_mem : ∀ w : Mi, liftD w ∈ coord (Sle i) :=
         fun w k hk => by
           by_contra hn
@@ -6585,7 +6585,7 @@ theorem kaplansky_free_of_projective_of_isLocalRing (S : Type u) [CommRing S] [I
         have h0 : (v - liftD (resD v)) d.1 = 0 := by
           rw [Finsupp.sub_apply]
           change v d.1 - Finsupp.mapDomain Subtype.val (resD v) d.1 = 0
-          rw [Finsupp.mapDomain_apply Subtype.val_injective (resD v) d, hres_app]
+          rw [Finsupp.mapDomain_apply_of_injective Subtype.val_injective (resD v) d, hres_app]
           exact sub_self (v d.1)
         exact (Finsupp.mem_support_iff.mp hk) h0
       have hres_zero_of_lt : ∀ v ∈ coord (Slt i), resD v = 0 := fun v hv => by
